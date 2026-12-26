@@ -1,11 +1,11 @@
-/* Service Worker «Тихий час» — настоящий офлайн.
-   Кладите этот файл рядом с baby-sleep-sounds.html на хостинге. */
-const CACHE = "quiet-hour-v2";
+/* Service Worker «Засыпай» — настоящий офлайн.
+   Кладите этот файл рядом с index.html на хостинге. */
+const CACHE = "zasypai-v2";
 
 self.addEventListener("install", function(e){
   e.waitUntil(
     caches.open(CACHE).then(function(c){
-      return c.addAll(["./", "./baby-sleep-sounds.html"]);
+      return c.addAll(["./", "./index.html"]);
     })
   );
 });
