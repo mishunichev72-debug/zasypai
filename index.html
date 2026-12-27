@@ -113,13 +113,33 @@
     .tile{padding:26px 12px 20px}
     .tile:nth-child(9){grid-column:2/4}
   }
+.tagline{margin:6px auto 0;max-width:540px;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.62);text-align:center}
+#faq{max-width:560px;margin:20px auto 0;padding:0 14px}
+#faq h2{font-size:14px;margin:0 0 8px;text-align:center;letter-spacing:.3px}
+#faq details{border:1px solid rgba(255,255,255,.14);border-radius:10px;margin:6px 0;background:rgba(255,255,255,.04)}
+#faq summary{padding:10px 12px;cursor:pointer;font-size:13.5px;line-height:1.4;border-radius:10px}
+#faq details[open] summary{border-bottom:1px solid rgba(255,255,255,.12);border-radius:10px 10px 0 0}
+#faq details p{padding:8px 12px 11px;font-size:13px;line-height:1.55;color:rgba(255,255,255,.76);margin:0}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Засыпай","alternateName":"Zasypai","url":"https://zasypai.ru/","applicationCategory":"LifestyleApplication","operatingSystem":"Any","inLanguage":"ru","description":"Звуки для сна малыша онлайн: белый шум, шум дождя, фен, утроба, поезд, мурчание кота. Слушать бесплатно, без рекламы и регистрации.","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Можно ли белым шумом усыплять новорождённого?","acceptedAnswer":{"@type":"Answer","text":"Да, при умеренной громкости: источник звука — не ближе 2 метров от кроватки, громкость — как тихий разговор. Включайте шум на время укладывания и сна, а тишину оставляйте частью дня."}},
+{"@type":"Question","name":"На каком расстоянии должен быть телефон от кроватки малыша?","acceptedAnswer":{"@type":"Answer","text":"Не ближе 2 метров, громкость — на уровне тихого разговора. Так безопаснее для слуха ребёнка и удобнее, чтобы гаджет не оказался в кроватке."}},
+{"@type":"Question","name":"В чём польза белого шума для ребёнка и может ли он навредить?","acceptedAnswer":{"@type":"Answer","text":"Ровный шум маскирует резкие бытовые звуки и помогает малышу засыпать быстрее. Вред возможен только при громкой и постоянной работе: следите за громкостью и оставляйте в дне время полной тишины."}},
+{"@type":"Question","name":"Как быстро уложить малыша спать?","acceptedAnswer":{"@type":"Answer","text":"Работает ритуал: приглушить свет, включить привычный звук — белый шум, шум дождя или мурчание кота — и повторять одни и те же действия в одном порядке. Обычно укладывание занимает 10–20 минут."}},
+{"@type":"Question","name":"Почему шум дождя помогает заснуть?","acceptedAnswer":{"@type":"Answer","text":"Равномерный шумовой фон без резких пиков не даёт мозгу переключать внимание на посторонние звуки. Дождь и «ш-ш-ш» похожи на звуки, которые ребёнок слышал до рождения, поэтому успокаивают."}}
+]}
+]}
+</script>
 </head>
 <body>
 <header>
   <div class="lang-wrap"><select id="lang" aria-label="Language"></select></div>
   <h1>🌙 <span id="h1">Засыпай</span></h1>
   <p class="sub" id="sub">Звуки для сна малыша. Один тап — и тишина.</p>
+  <p class="tagline" id="tagline">Белый шум, шум дождя, фен и другие звуки для сна малыша — слушать онлайн бесплатно, без рекламы и регистрации.</p>
 </header>
 
 <div id="chips">
@@ -143,6 +163,17 @@
   <br><button class="share-btn dim-btn" id="dim">🌙 <span id="dimLbl">Потушить экран</span></button>
   <br><button class="share-btn coffee" id="coffee">☕ <span id="coffeeLbl">Поддержать проект</span></button>
 </div>
+
+<section id="faq" aria-labelledby="faqTitle">
+  <h2 id="faqTitle">Вопросы о звуках для сна малыша</h2>
+  <div id="faqList">
+    <details><summary>Можно ли белым шумом усыплять новорождённого?</summary><p>Да, при умеренной громкости: источник звука — не ближе 2 метров от кроватки, громкость — как тихий разговор. Включайте шум на время укладывания и сна, а тишину оставляйте частью дня — так малыш не привыкнет засыпать только под шум.</p></details>
+    <details><summary>На каком расстоянии должен быть телефон от кроватки малыша?</summary><p>Не ближе 2 метров, громкость — на уровне тихого разговора. Так безопаснее для слуха ребёнка и удобнее, чтобы гаджет не оказался в кроватке.</p></details>
+    <details><summary>В чём польза белого шума для ребёнка и может ли он навредить?</summary><p>Ровный шум маскирует резкие бытовые звуки — двери, разговоры, телевизор — и помогает малышу засыпать быстрее. Вред возможен только при громкой и постоянной работе: следите за громкостью и оставляйте в дне время полной тишины.</p></details>
+    <details><summary>Как быстро уложить малыша спать?</summary><p>Работает ритуал: приглушить свет, убрать лишнее, включить привычный звук — белый шум, шум дождя или мурчание кота — и повторять одни и те же действия в одном порядке. Обычно укладывание занимает 10–20 минут.</p></details>
+    <details><summary>Почему шум дождя помогает заснуть?</summary><p>Равномерный шумовой фон без резких пиков не даёт мозгу переключать внимание на посторонние звуки. Дождь и «ш-ш-ш» похожи на звуки, которые ребёнок слышал до рождения, поэтому они успокаивают.</p></details>
+  </div>
+</section>
 
 <footer id="footwrap"><span id="foot">Сделано с заботой о семье · <a href="https://lut72.ru">lut72.ru</a> — ремонт без стресса</span><p class="legal">© 2026 · Мишуничев И.Н., самозанятый (НПД) · <a href="https://lut72.ru/legal.html">Правовая информация</a></p></footer>
 
@@ -410,6 +441,9 @@ function applyLang(){
   document.getElementById("chip30").textContent=t("chip30");
   document.getElementById("chip60").textContent=t("chip60");
   document.getElementById("hint").textContent=t("hint");
+  var lg=T[lang]||{};var tgEl=document.getElementById("tagline");
+  if(lg.tagline){tgEl.textContent=lg.tagline;tgEl.hidden=false;}else{tgEl.hidden=true;}
+  document.getElementById("faq").hidden=(lang!=="ru");
   document.getElementById("vol").setAttribute("aria-label",t("vol"));
   document.getElementById("shareLbl").textContent=t("share");
   document.getElementById("coffeeLbl").textContent=t("coffee");
