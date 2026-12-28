@@ -483,18 +483,22 @@ function noiseBuffer(gen,sec){
 }
 function fillLoop(d,sr,genFn){
   // Бесшовный луп без «провалов»: генерируем len+n сэмплов и кроссфейдим
-  // первые n с продолжением потока. Стык непрерывен, а громкость не
-  // проваливается до нуля каждые несколько секунд (старый способ
-  // с затуханием краёв давал слышимые «обрывы», особенно на дожде).
+  // первые n с продолжением потока. Кроссфейд equal-power (cos/sin):
+  // суммарная мощность двух независимых шумов не проваливается — линейный
+  // (1-k)/k давал −3 дБ каждые 6 с, слышимый как «дыхание» звука.
   const len=d.length;
   const n=Math.min(len>>1, Math.floor(0.12*sr));
   const x=new Float32Array(len+n);
   for(let i=0;i<len+n;i++) x[i]=genFn();
-  for(let i=0;i<n;i++){ const k=i/n; d[i]=x[len+i]*(1-k)+x[i]*k; }
+  for(let i=0;i<n;i++){ const k=i/n; const a=Math.cos(k*Math.PI/2), b=Math.sin(k*Math.PI/2); d[i]=x[len+i]*a+x[i]*b; }
   for(let i=n;i<len;i++) d[i]=x[i];
 }
 function lowpassArray(d,sr,coef){
+  // Прогрев состояния хвостом буфера: без него на стыке лупа фильтр
+  // начинался с нуля — у утробы разрыв до 169% RMS за 1 сэмпл (тук каждые 12 с).
+  const K=Math.min(d.length, Math.ceil(1/coef)*3);
   let last=0;
+  for(let i=d.length-K;i<d.length;i++) last+=coef*(d[i]-last);
   for(let i=0;i<d.length;i++){ last+=coef*(d[i]-last); d[i]=last; }
 }
 
