@@ -217,7 +217,7 @@
   </div>
   <div class="bm-stage">
     <div class="bm-ring">
-      <div class="bm-halo"></div><div class="bm-circle"></div>
+      <div class="bm-halo" id="bmHalo"></div><div class="bm-circle" id="bmCircle"></div>
       <div class="bm-phase" id="bmPhase"></div>
       <div class="bm-count" id="bmCount"></div>
     </div>
@@ -1267,9 +1267,11 @@ function bmDuck(on){
 }
 
 function bmSetCircle(s){
-  $bm("bmCircle").style.transform="scale("+s.toFixed(4)+")";
-  $bm("bmHalo").style.transform="scale("+(s*1.06).toFixed(4)+")";
-  $bm("bmHalo").style.opacity=((s*0.5+0.5)*0.9).toFixed(3);
+  var c=$bm("bmCircle"), h=$bm("bmHalo");
+  if(!c||!h) return;
+  c.style.transform="scale("+s.toFixed(4)+")";
+  h.style.transform="scale("+(s*1.06).toFixed(4)+")";
+  h.style.opacity=((s*0.5+0.5)*0.9).toFixed(3);
 }
 function bmEase(t){ return 0.5-0.5*Math.cos(Math.PI*Math.min(1,Math.max(0,t))); }
 
@@ -1355,7 +1357,7 @@ function bmStart(){
 function bmEnd(toFinal){
   bmRunning=false; cancelAnimationFrame(bmRaf);
   if(bmPhraseTimer){ clearTimeout(bmPhraseTimer); bmPhraseTimer=0; }
-  bmSetCircle(BM_MIN);
+  try{ bmSetCircle(BM_MIN); }catch(e){}
   $bm("bmPhase").textContent=""; $bm("bmCount").textContent="";
   bmAudioStop(); bmVib(0); bmDuck(false);
   if(bmDimWas){ setDim(true); bmDimWas=false; }
