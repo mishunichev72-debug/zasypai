@@ -670,7 +670,11 @@ function tileHTML(s){
     '<span class="nm">'+name(s.key)+'</span><span class="sb">'+(t(s.key+"_t")||"")+'</span>';
 }
 SOUNDS.forEach(function(s){
-  if($("grid").querySelector('.tile[data-k="'+s.key+'"]')) return;
+  var el=$("grid").querySelector('.tile[data-k="'+s.key+'"]');
+  if(el){
+    if(!el.dataset.wired){ el.dataset.wired="1"; el.addEventListener("click", function(){ play(s.key); }); }
+    return;
+  }
   var b=document.createElement("button");
   b.type="button"; b.className="tile"; b.dataset.k=s.key;
   b.style.setProperty("--tint", s.tint);
