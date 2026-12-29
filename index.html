@@ -62,7 +62,7 @@ header{display:flex;align-items:center;gap:8px;padding:16px 2px 6px}
   text-align:center;padding:16px 10px 12px;border-radius:var(--r);
   background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid transparent;transition:.15s;color:var(--text)}
 .tile .ic{width:34px;height:34px;margin:0;color:var(--tint,#cfd6e8);flex:none}
-.tile .nm{font-size:13px;font-weight:550;line-height:1.22;margin-bottom:2px;max-width:100%;
+.tile .nm{font-size:13px;font-weight:550;line-height:1.22;min-height:2.44em;max-width:100%;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
 .tile .sb{font-size:11.5px;color:var(--muted2);line-height:1.25;max-width:100%;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -112,7 +112,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 footer{margin-top:20px;padding-top:14px;border-top:1px solid rgba(157,180,255,.09);
   display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;
   color:var(--muted2);font-size:12px;line-height:1.55}
-footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted rgba(167,176,199,.4)}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted rgba(157,180,255,.35);font-size:13px;transition:.15s}
+footer a:hover{color:var(--text)}
 #bm{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;
   background:radial-gradient(700px 500px at 50% 30%,#191224 0%,#0b0f1e 70%);color:var(--text);
   padding:max(14px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));text-align:center}
@@ -228,7 +229,6 @@ footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted rgba(1
   </div>
 </div>
 
-<p class="safe" id="hintEl">Поставьте телефон не ближе 2 метров от кроватки и убавьте громкость до тихого разговора — так безопасно для слуха малыша.</p>
 <div class="faq">
   <h2 id="faqH">Коротко о главном</h2>
   <div id="faqList"><details><summary>Белый шум безопасен для новорождённого?<svg class="ch" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></summary><div class="a">Да, при разумной громкости. Американская академия педиатрии советует держать источник звука не ближе 2 метров к кроватке и не громче тихого разговора — около 50 дБ.</div></details><details><summary>Почему шум дождя помогает уснуть?<svg class="ch" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></summary><div class="a">Ровный фоновый звук маскирует резкие бытовые звуки — двери, голоса, шаги. Мозгу проще не «цепляться» за одиночные шумы, и засыпание идёт спокойнее.</div></details><details><summary>Как уложить малыша быстрее?<svg class="ch" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></summary><div class="a">Одна и та же последовательность каждый вечер: приглушённый свет, звук за 10 минут до укладывания, тишина и ровный голос. Ритуал важнее самой техники.</div></details><details><summary>Нужен ли интернет и аккаунт?<svg class="ch" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></summary><div class="a">Нет. Звуки генерируются прямо в браузере, ничего не отправляется и не хранится. Открыл страницу — можно работать офлайн.</div></details><details><summary>Что с приватностью?<svg class="ch" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></summary><div class="a">Мы ничего не собираем: нет рекламы, трекеров и обязательной регистрации. Громкость и язык хранятся только на вашем устройстве.</div></details></div>
@@ -986,7 +986,6 @@ function applyLang(){
   $("hCoffee").setAttribute("aria-label",t("coffee"));
   $("hCoffee").setAttribute("title",t("coffee"));
   $("vol").setAttribute("aria-label",t("vol"));
-  $("hintEl").textContent=t("hint");
   $("blogLbl").textContent=t("blog");
   $("coffeeLbl").textContent=t("coffee");
   $("bmExit").setAttribute("aria-label",t("bmExit"));
