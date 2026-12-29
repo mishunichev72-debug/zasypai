@@ -19,7 +19,7 @@
 html,body{height:100%}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.45;padding-bottom:108px}
 header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(15,18,25,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .back{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:10px}
+header .back{color:var(--muted);text-decoration:none;font-size:13.5px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;white-space:nowrap}
 header h1{font-size:16px;font-weight:650;letter-spacing:.2px}
 header .sp{flex:1}
 .iconbtn{background:var(--card);border:1px solid var(--line);color:var(--muted);width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -930,7 +930,7 @@ function renderToday(){
     $("activeCard").classList.add("hidden");
   }
   var evs=eventsOf(now.getTime());
-  $("todayList").innerHTML=evs.length?evs.map(evHTML).join(""):'<div class="empty">Нажмите «Засыпает», когда малыш уснёт —<br>остальное посчитаем сами.</div>';
+  $("todayList").innerHTML=evs.length?evs.map(evHTML).join(""):'<div class="empty">Нажмите «Засыпает», когда малыш уснёт.<br>Остальное посчитаем сами.</div>';
   $("todaySched").innerHTML=schedHTML(now.getTime());
   $("todayWake").innerHTML=wakeChipHTML(now.getTime());
 }
@@ -996,6 +996,11 @@ function schedHTML(dayTs){
   }
   html+='</div><div class="sclab"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>';
   html+='<div class="hint">Блоки — сон, точки — кормления, тёмное — ночь 22:00–06:00</div>';
+  if(isToday){
+    var agm=ageMonths(cur());
+    var wg=wakeGuide(agm);
+    if(wg) html+='<div class="hint">Ориентир для '+Math.round(agm)+' мес: бодрствование '+wg+'. Это не норматив.</div>';
+  }
   return html;
 }
 function ageMonths(kid){
