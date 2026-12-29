@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дневник малыша — Засыпай</title>
+<meta name="theme-color" content="#0f1219">
+<style>
+:root{--bg:#0f1219;--card:#171c26;--card2:#1e2432;--line:#2a3244;--text:#e8edf7;--muted:#9aa7c0;--accent:#d9b8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.45;padding-bottom:108px}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(15,18,25,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .back{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:10px}
+header h1{font-size:16px;font-weight:650;letter-spacing:.2px}
+header .sp{flex:1}
+.iconbtn{background:var(--card);border:1px solid var(--line);color:var(--muted);width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+main{max-width:560px;margin:0 auto;padding:14px 14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.hi{display:flex;align-items:center;gap:12px}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--muted);flex:none;overflow:hidden;font-size:24px}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.hi .who{flex:1;min-width:0}
+.hi .nm{font-size:17px;font-weight:650}
+.hi .age{color:var(--muted);font-size:13px}
+.dateline{color:var(--muted);font-size:13px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);text-align:center}
+.sumline{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.sumline .chip{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:7px 11px;font-size:13px;white-space:nowrap}
+.sumline .chip small{color:var(--muted)}
+.sndtag{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:1px 7px;font-size:11.5px;color:var(--text);white-space:nowrap}
+.big{width:100%;background:linear-gradient(135deg,#7a5cff,#a06bff);color:#fff;border:none;border-radius:16px;padding:15px;font-size:16.5px;font-weight:650;cursor:pointer;letter-spacing:.2px}
+.big:active{transform:scale(.985)}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.qa button{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:12px 4px;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.activesleep{background:linear-gradient(135deg,#2a2440,#1e2432);border:1px solid #4a3f77;border-radius:16px;padding:14px;margin-bottom:12px}
+.activesleep .t{color:var(--accent);font-size:13px;letter-spacing:.4px;text-transform:uppercase}
+.activesleep .tm{font-size:32px;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.activesleep .sub{color:var(--muted);font-size:13px}
+.activesleep .row{display:flex;gap:8px;margin-top:10px}
+.btn{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 14px;font-size:14px;cursor:pointer;flex:1}
+.btn.primary{background:#7a5cff;border-color:#7a5cff;color:#fff;font-weight:600}
+.btn.danger{color:#ff9aa8}
+.qbig{display:grid;gap:8px}
+.qbig button{width:100%;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:14px;font-size:15px;cursor:pointer;text-align:left}
+.qbig button:active{background:rgba(122,92,255,.15)}
+.subrow{color:var(--muted);font-size:12.5px;text-align:center;margin:10px 0}
+.empty{color:var(--muted);font-size:14px;text-align:center;padding:26px 12px}
+.ev{display:flex;gap:10px;padding:11px 6px;border-bottom:1px solid var(--line);align-items:flex-start;cursor:pointer;border-radius:8px}
+.ev:last-child{border-bottom:none}
+.ev:active{background:var(--card2)}
+.ev .ic{width:34px;height:34px;border-radius:10px;background:var(--card2);display:flex;align-items:center;justify-content:center;flex:none}
+.ev .body{flex:1;min-width:0}
+.ev .l1{font-size:14.5px}
+.ev .l2{color:var(--muted);font-size:12.5px;margin-top:1px}
+.ev .note{color:var(--muted);font-size:12.5px;font-style:italic;margin-top:2px}
+.dh{color:var(--muted);font-size:12px;letter-spacing:.6px;text-transform:uppercase;padding:14px 2px 6px}
+.dh:first-child{padding-top:2px}
+.daynav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.daynav button{background:var(--card);border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:12px;cursor:pointer}
+.daynav .dl{flex:1;text-align:center;font-weight:600}
+.daynav .dl small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.statline{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px dashed var(--line);font-size:14px}
+.statline:last-child{border-bottom:none}
+.statline b{font-variant-numeric:tabular-nums}
+.stathead{font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.schedhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+.schedhead .stathead{margin:0}
+.wchip{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:5px 9px;font-size:12px;white-space:nowrap;max-width:70%;overflow:hidden;text-overflow:ellipsis}
+.wchip small{color:var(--muted)}
+input[type=range]{-webkit-appearance:none;appearance:none;height:4px;background:var(--line);border-radius:2px;outline:none;padding:0;border:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:#7a5cff;border:2px solid #0f1219}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#7a5cff;border:2px solid #0f1219}
+.dim{opacity:.45}
+.segmini{display:flex;gap:6px;margin-left:auto}
+.segmini button{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:4px 10px;font-size:12.5px;cursor:pointer}
+.segmini button.on{color:var(--text);border-color:#7a5cff;background:rgba(122,92,255,.18)}
+.dtable{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+.dtable td{padding:6px 2px;border-bottom:1px dashed var(--line)}
+.dtable td:first-child{color:var(--muted)}
+.dtable td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.sched{position:relative;height:34px;background:var(--card2);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:4px}
+.sched .night{position:absolute;top:0;bottom:0;background:rgba(0,0,0,.28)}
+.sched .sblk{position:absolute;top:5px;bottom:5px;background:linear-gradient(135deg,#8b6cff,#a06bff);border-radius:3px;min-width:3px;box-shadow:0 0 0 2px var(--card2)}
+.sched .sblk.n{background:linear-gradient(135deg,#5a4d9e,#6a5cae)}
+.sched .fdot{position:absolute;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:#8fd8a8;border:1px solid #0f1219;border-radius:50%}
+.sclab{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:3px;padding:0 2px}
+details.stats{border:1px solid var(--line);border-radius:14px;margin-top:12px}
+details.stats summary{cursor:pointer;padding:12px 14px;font-size:14px;color:var(--muted);list-style:none}
+details.stats summary::-webkit-details-marker{display:none}
+details.stats .in{padding:0 14px 12px}
+
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card2);border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s ease;max-width:560px;margin:0 auto;max-height:88vh;overflow-y:auto}
+.sheet.on{transform:translateY(0)}
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet h2{font-size:16px;margin-bottom:12px;text-align:center}
+.sheet .row{display:flex;gap:8px;margin-top:10px}
+.sheet .cardmeta{color:var(--muted);font-size:13px;text-align:center;margin-bottom:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 6px;font-size:13.5px;cursor:pointer}
+.seg button.on{border-color:#7a5cff;background:rgba(122,92,255,.18)}
+.seg2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.moods button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 2px;font-size:20px;cursor:pointer}
+.moods button.on{border-color:#7a5cff;background:rgba(122,92,255,.18)}
+.moods button i{display:block;font-size:10px;font-style:normal;color:var(--muted);margin-top:4px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.moods button.on i{color:var(--text)}
+.moods button:hover{border-color:rgba(122,92,255,.55)}
+.lastlbl{font-size:10.5px;color:#9a86ff;white-space:nowrap}
+.sched .nowline{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,178,87,.5)}
+.sched .nowline:after{content:"";position:absolute;top:0;left:50%;margin-left:-3px;width:6px;height:6px;border-radius:50%;background:#ffb257}
+label.fl{display:block;color:var(--muted);font-size:12.5px;margin:10px 0 4px}
+input[type=text],input[type=date],input[type=time],input[type=number],input[type=datetime-local],select{width:100%;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 12px;font-size:15px}
+textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 12px;font-size:14px;font-family:inherit;resize:vertical;min-height:56px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sgrid .st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text);font-size:12.5px}
+.sgrid .st.on{border-color:#a06bff;background:rgba(160,107,255,.16)}
+.kidrow{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px;cursor:pointer}
+.kidrow.on{border-color:#7a5cff;background:rgba(122,92,255,.14)}
+.kidrow .kav{width:36px;height:36px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:17px;overflow:hidden;flex:none}
+.kidrow .kav img{width:100%;height:100%;object-fit:cover}
+.kidrow .kn{flex:1;font-size:14.5px}
+.kidrow .ka{color:var(--muted);font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#262e40;color:var(--text);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:86vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{color:var(--muted);font-size:12px;text-align:center;padding:16px;line-height:1.6}
+.foot .facts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;padding:0 12px}
+.foot .fbtn{flex:1 1 calc(50% - 4px);display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:9px 10px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.foot #importBtn{flex:1 1 100%}
+.tabsbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(15,18,25,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.tabsbar .in{max-width:560px;margin:0 auto;display:flex;padding:6px 10px calc(6px + env(safe-area-inset-bottom));gap:4px}
+.tabsbar button{flex:1;background:none;border:none;color:#a9b2c5;font-size:11.5px;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabsbar button.on{color:var(--accent)}
+.hint{color:var(--muted);font-size:12.5px;margin-top:8px;text-align:center}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">&#8592; Сайт</a>
+  <h1>Дневник</h1>
+  <span class="sp"></span>
+  <button class="iconbtn" id="profileBtn" aria-label="Профили детей">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>
+  </button>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="profileSheet">
+  <h2>Дети</h2>
+  <div id="kidsRow" class="hidden"></div>
+  <div class="row"><button class="btn" id="addKid">+ Добавить ребёнка</button></div>
+  <h2 style="margin-top:14px">Профиль</h2>
+  <label class="fl">Имя</label>
+  <input type="text" id="inName" placeholder="Например, Мия" maxlength="24">
+  <label class="fl">Дата рождения</label>
+  <input type="date" id="inBirth">
+  <label class="fl">Фото (необязательно, хранится только в вашем телефоне)</label>
+  <input type="file" id="inPhoto" accept="image/*" class="hidden">
+  <div class="row">
+    <button class="btn" id="photoBtn">Выбрать фото</button>
+    <button class="btn" id="photoDel">Убрать фото</button>
+  </div>
+  <div class="row">
+    <button class="btn danger hidden" id="delKid">Удалить этого ребёнка</button>
+    <button class="btn primary" id="profileSave">Сохранить</button>
+  </div>
+  <p class="hint" id="storageHint"></p>
+  <div class="row"><button class="btn" id="profileSkip">Закрыть</button></div>
+  <p class="hint">Записи дневника хранятся только в вашем телефоне. Мы их не видим.</p>
+</div>
+
+<main>
+  <section id="tab-today">
+    <div class="card">
+      <div class="hi">
+        <div class="avatar" id="avatar">&#129401;</div>
+        <div class="who">
+          <div class="nm" id="babyName">Малыш</div>
+          <div class="age" id="babyAge"></div>
+        </div>
+      </div>
+      <div class="dateline" id="todayDate"></div>
+    </div>
+
+    <div class="activesleep hidden" id="activeCard">
+      <div class="t">Малыш спит</div>
+      <div class="tm" id="activeTm">00:00</div>
+      <div class="sub" id="activeSnd"></div>
+      <div class="row" id="activeRow1"></div>
+    </div>
+
+    <button class="big" id="sleepNowBtn">&#127769; Малыш засыпает</button>
+    <div class="qa">
+      <button data-qa="sleep"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a8c8ff" stroke-width="1.6"><path d="M20 13A8 8 0 1 1 11 4a6.5 6.5 0 0 0 9 9z"/></svg>Сон</button>
+      <button data-qa="feed"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8fd8a8" stroke-width="1.6"><path d="M9 3h6v4a4 4 0 0 1-4 4 4 4 0 0 1-4-4z" transform="rotate(45 12 12)"/><path d="M7 14c3 2 7 2 10 0"/></svg>Еда</button>
+      <button data-qa="diaper"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2d9a8" stroke-width="1.6"><path d="M4 8c3 0 3-3 8-3s5 3 8 3v5a8 8 0 0 1-16 0z"/></svg>Подгузник</button>
+      <button data-qa="mood"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d9b8ff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 14.5c2 2 5 2 7 0"/></svg>Настроение</button>
+    </div>
+
+    <div class="card">
+      <div class="schedhead"><span class="stathead" style="margin:0">Режим дня</span><span class="wchip" id="todayWake"></span></div>
+      <div id="todaySched"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:8px">День</h3>
+      <div id="todayList"></div>
+      <div class="sumline" id="sumline" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <section id="tab-feed" class="hidden">
+    <div class="card"><div id="feedList"></div></div>
+  </section>
+
+  <section id="tab-history" class="hidden">
+    <div class="daynav">
+      <button id="dPrev">&#8249;</button>
+      <div class="dl"><span id="dLabel"></span><small id="dSub"></small></div>
+      <button id="dNext">&#8250;</button>
+    </div>
+    <div class="card">
+      <div class="schedhead"><span class="stathead" style="margin:0">Режим дня</span><span class="wchip" id="histWake"></span></div>
+      <div id="histSched"></div>
+    </div>
+    <div class="card"><div id="dayList"></div></div>
+    <details class="stats"><summary id="statsSum">Статистика за 7 дней</summary>
+      <div class="in">
+        <div class="segmini" style="margin:0 0 10px"><button id="stat7" class="on">7 дней</button><button id="stat30">30 дней</button></div>
+        <div id="stats"></div>
+      </div>
+    </details>
+  </section>
+</main>
+
+<div class="foot">
+  <div class="facts">
+    <button class="fbtn" id="exportBtn">Скачать резервную копию</button>
+    <button class="fbtn" id="csvBtn">CSV для таблиц</button>
+    <button class="fbtn" id="importBtn">Восстановить из файла</button>
+  </div>
+  Звук — помощник для засыпания, а не обязательное условие сна.<br>
+  Дневник — журнал наблюдений, не медицинский инструмент.<br>
+  Записи хранятся только в вашем телефоне. &#169; 2026 zasypai.ru
+</div>
+<input type="file" id="importFile" accept="application/json" class="hidden">
+
+<div class="tabsbar"><div class="in">
+  <button data-tab="today" class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Сегодня</button>
+  <button data-tab="feed"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Лента</button>
+  <button data-tab="history"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5v5h5"/><path d="M4.5 10a8 8 0 1 1-1 4"/><circle cx="12" cy="13" r="3"/></svg>История</button>
+</div></div>
+
+<div class="sheet" id="quickSheet">
+  <h2 id="qTitle"></h2>
+  <div id="qBody"></div>
+  <div class="row"><button class="btn" id="qClose">Закрыть</button></div>
+</div>
+
+<div class="sheet" id="soundSheet">
+  <h2>Какой звук включить?</h2>
+  <div class="sgrid" id="soundGrid"></div>
+  <div class="row" style="margin-top:10px;align-items:center">
+    <span style="color:var(--muted);font-size:12.5px">Громкость</span>
+    <input type="range" id="sndVol" min="0" max="100" value="50" style="flex:1">
+    <span id="sndVolLbl" style="color:var(--muted);font-size:12.5px;min-width:38px;text-align:right">50%</span>
+  </div>
+  <div class="segmini" style="margin:10px 0 0;justify-content:center" id="sndTimer"><button type="button" data-min="0" class="on">∞</button><button type="button" data-min="30">30 мин</button><button type="button" data-min="60">1 ч</button></div>
+  <div class="row"><button class="btn" id="soundClose">Закрыть</button></div>
+  <p class="hint">Громкость — не громче тихого разговора (около 50 дБ), источник — не ближе 2 метров к кроватке (рекомендация Американской академии педиатрии). Звук — помощник для засыпания, а не обязательное условие.</p>
+</div>
+
+<div class="sheet" id="editSheet">
+  <h2 id="editTitle">Событие</h2>
+  <div class="cardmeta" id="editMeta"></div>
+  <div id="editBody"></div>
+  <div class="row">
+    <button class="btn danger" id="editDelete">Удалить</button>
+    <button class="btn primary" id="editSave">Сохранить</button>
+  </div>
+</div>
+
+<audio id="silence" loop preload="auto" style="display:none"></audio>
+<div class="toast" id="toast"></div>
+<script>
+var ICONS = {
+  pink:  '<path d="M3 12c1.8-3.6 3.6-3.6 5.4 0s3.6 3.6 5.4 0 3.6-3.6 5.4 0"/><path d="M3 16.5c1.8-3.6 3.6-3.6 5.4 0s3.6 3.6 5.4 0 3.6-3.6 5.4 0" opacity=".38"/>',
+  white: '<circle cx="5" cy="7" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="19" cy="8" r="1"/><circle cx="7.5" cy="14" r="1"/><circle cx="14.5" cy="12.5" r="1"/><circle cx="20" cy="16.5" r="1"/><circle cx="9.5" cy="19" r="1"/><circle cx="16" cy="19" r="1"/><circle cx="12.5" cy="16" r="1"/>',
+  shush: '<path d="M12.8 19.6A2 2 0 1 0 14 16H3"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H3"/><path d="M9.8 4.4A2 2 0 1 1 11 8H3"/>',
+  dryer: '<path d="M4 7h9a4.5 4.5 0 0 1 0 9H4z"/><path d="M6.5 16 7.5 21h3l-1-5"/><path d="M17 9.5h3.5M17 13h3.5" opacity=".55"/>',
+  rain:  '<path d="M17 13a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.5A3.5 3.5 0 0 0 6.5 13z"/><path d="M8.5 16.5 7.5 20M12.5 16.5l-1 3.5M16.5 16.5l-1 3.5"/>',
+  car:   '<path d="M5.5 15.5 7 11.2A2 2 0 0 1 8.9 10h6.2a2 2 0 0 1 1.9 1.4l1.4 4.1"/><path d="M4 15.5h16v3.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><circle cx="8" cy="18" r="1.1"/><circle cx="16" cy="18" r="1.1"/>',
+  womb:  '<path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/><circle cx="12" cy="10.5" r="1.4" fill="currentColor" stroke="none"/>',
+  train: '<rect x="6.5" y="3.5" width="11" height="13" rx="3"/><path d="M9.5 8h5M6.5 16.5 4.5 20M17.5 16.5l2 3.5"/><circle cx="9.5" cy="19.8" r="1"/><circle cx="14.5" cy="19.8" r="1"/>',
+  purr:  '<path d="M4.5 12a7.5 7.5 0 0 1 15 0v2.2a3.3 3.3 0 0 1-3.3 3.3H7.8A3.3 3.3 0 0 1 4.5 14.2z"/><path d="M6 4.5 7.6 8M18 4.5 16.4 8"/><path d="M9 13.5h.01M15 13.5h.01" stroke-width="2.4"/>'
+};
+
+var SOUNDS=[
+  {key:"pink", tint:"#d9b8ff", level:0.60},
+  {key:"white", tint:"#cfd6e8", level:0.30},
+  {key:"shush", tint:"#a8c8ff", level:0.80},
+  {key:"dryer", tint:"#9fd8e8", level:0.85},
+  {key:"rain", tint:"#9db4ff", level:0.70},
+  {key:"car", tint:"#b8c4d8", level:0.90},
+  {key:"womb", tint:"#f2b8c6", level:1.00},
+  {key:"train", tint:"#c8d0e8", level:0.85},
+  {key:"purr", tint:"#ffd9b8", level:0.90}
+];;
+
+/* состояние плеера собрано в едином объекте P: контекст, мастер-гейн, фейд,
+   тихий keep-alive, громкость (50 по умолчанию), текущий звук, реестр таймеров */
+var P={ctx:null,master:null,fadeNode:null,silentAudio:null,volume:50,current:null,timers:[],autoMin:0,autoT:null};
+function gain(v){ const g=P.ctx.createGain(); g.gain.value=v; return g; }
+function filter(type,freq,q){
+  const f=P.ctx.createBiquadFilter(); f.type=type; f.frequency.value=freq;
+  if(q) f.Q.value=q;
+  return f;
+}
+function src(buffer,rate){
+  const s=P.ctx.createBufferSource(); s.buffer=buffer; s.loop=true;
+  if(rate) s.playbackRate.value=rate;
+  return s;
+}
+function noiseBuffer(gen,sec){
+  const sr=P.ctx.sampleRate, len=Math.floor(sr*sec);
+  const buf=P.ctx.createBuffer(1,len,sr), d=buf.getChannelData(0);
+  fillLoop(d,sr,gen);
+  return buf;
+}
+function fillLoop(d,sr,genFn){
+  const len=d.length;
+  const n=Math.min(len>>1, Math.floor(0.12*sr));
+  const x=new Float32Array(len+n);
+  for(let i=0;i<len+n;i++) x[i]=genFn();
+  for(let i=0;i<n;i++){ const k=i/n; const a=Math.cos(k*Math.PI/2), b=Math.sin(k*Math.PI/2); d[i]=x[len+i]*a+x[i]*b; }
+  for(let i=n;i<len;i++) d[i]=x[i];
+}
+function lowpassArray(d,sr,coef){
+  const K=Math.min(d.length, Math.ceil(1/coef)*3);
+  let last=0;
+  for(let i=d.length-K;i<d.length;i++) last+=coef*(d[i]-last);
+  for(let i=0;i<d.length;i++){ last+=coef*(d[i]-last); d[i]=last; }
+}
+const bufCache={};
+function cachedNoise(key,gen,sec){
+  if(!bufCache[key]) bufCache[key]=noiseBuffer(gen(),sec);
+  return bufCache[key];
+}
+function cachedRhythm(key,make){
+  if(!bufCache[key]) bufCache[key]=make();
+  return bufCache[key];
+}
+function whiteGen(){ return function(){ return Math.random()*2-1; }; }
+function pinkGen(){
+  let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+  return function(){
+    const w=Math.random()*2-1;
+    b0=0.99886*b0+w*0.0555179; b1=0.99332*b1+w*0.0750759;
+    b2=0.96900*b2+w*0.1538520; b3=0.86650*b3+w*0.3104856;
+    b4=0.55000*b4+w*0.5329522; b5=-0.7616*b5-w*0.115926;
+    const out=(b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.11;
+    b6=w*0.115926;
+    return out;
+  };
+}
+function brownGen(){
+  let last=0;
+  return function(){
+    const w=Math.random()*2-1;
+    last=(last+0.02*w)/1.02;
+    return last*3.5;
+  };
+}
+function buildWombBuffer(){
+  const sr=P.ctx.sampleRate, sec=12, len=Math.floor(sr*sec);
+  const buf=P.ctx.createBuffer(1,len,sr), d=buf.getChannelData(0);
+  fillLoop(d,sr,whiteGen());
+  lowpassArray(d,sr,0.006);
+  for(let i=0;i<len;i++) d[i]*=1.2;
+  for(let i=0;i<len;i++) d[i]*=(0.82+0.18*Math.sin(2*Math.PI*0.25*i/sr));
+  function pulse(t0,amp,freq){
+    const n0=Math.floor(t0*sr), n=Math.floor(0.16*sr);
+    for(let i=0;i<n;i++){
+      const t=i/sr;
+      d[(n0+i)%len]+=Math.sin(2*Math.PI*freq*t)*Math.exp(-t/0.04)*amp;
+    }
+  }
+  const base=60/66;
+  let t=base;
+  while(t<sec-0.05){
+    pulse(t,0.9,52);
+    pulse(t+0.30+(Math.random()-0.5)*0.02,0.55,44);
+    t+=base+(Math.random()-0.5)*0.06;
+  }
+  return buf;
+}
+function buildTrainBuffer(){
+  const sr=P.ctx.sampleRate, sec=12, len=Math.floor(sr*sec);
+  const buf=P.ctx.createBuffer(1,len,sr), d=buf.getChannelData(0);
+  fillLoop(d,sr,whiteGen());
+  lowpassArray(d,sr,0.009);
+  for(let i=0;i<len;i++) d[i]*=1.5;
+  function chuff(t0,amp){
+    const n0=Math.floor(t0*sr), n=Math.floor(0.09*sr);
+    for(let i=0;i<n;i++){
+      const t=i/sr, env=Math.exp(-t/0.02);
+      d[(n0+i)%len]+=((Math.random()*2-1)*0.7+Math.sin(2*Math.PI*68*t)*0.5)*env*amp;
+    }
+  }
+  const pairGap=0.17, cycle=1.35;
+  let t=cycle;
+  while(t<sec-0.05){
+    const j=(Math.random()-0.5)*0.02;
+    chuff(t,1);
+    chuff(t+pairGap+j,0.9);
+    t+=cycle+j;
+  }
+  return buf;
+}
+const builders={
+  white(out){
+    const g=gain(1);
+    const hp=filter("highpass",90);
+    const lp=filter("lowpass",10000);
+    const s=src(cachedNoise("w6",whiteGen,6));
+    s.connect(hp); hp.connect(lp); lp.connect(g); g.connect(out); s.start();
+    return function(){ try{s.stop()}catch(e){} g.disconnect(); };
+  },
+  pink(out){
+    const g=gain(1);
+    const s=src(cachedNoise("p6",pinkGen,6));
+    s.connect(g); g.connect(out); s.start();
+    return function(){ try{s.stop()}catch(e){} g.disconnect(); };
+  },
+  shush(out){
+    const g=gain(1);
+    const s=src(cachedNoise("w6",whiteGen,6));
+    const bp=filter("bandpass",3500,0.6);
+    const sg=gain(0.62);
+    s.connect(bp); bp.connect(sg); sg.connect(g);
+    const lfo=P.ctx.createOscillator(); lfo.type="sine"; lfo.frequency.value=0.55;
+    const lg=gain(0.38); lfo.connect(lg); lg.connect(sg.gain); lfo.start();
+    const rs=src(cachedNoise("p6",pinkGen,6));
+    const rlp=filter("lowpass",900);
+    const rg=gain(0.3);
+    rs.connect(rlp); rlp.connect(rg); rg.connect(g);
+    g.connect(out); s.start(); rs.start();
+    return function(){ try{s.stop();rs.stop();lfo.stop()}catch(e){} g.disconnect(); };
+  },
+  dryer(out){
+    const g=gain(1);
+    const bp=filter("bandpass",900,0.6);
+    const s=src(cachedNoise("p6",pinkGen,6));
+    s.connect(bp); bp.connect(g);
+    const airLfo=P.ctx.createOscillator(); airLfo.type="sine"; airLfo.frequency.value=0.4;
+    const airLfoG=gain(0.06);
+    airLfo.connect(airLfoG); airLfoG.connect(g.gain);
+    const hum=P.ctx.createOscillator(); hum.type="sawtooth"; hum.frequency.value=100;
+    const hum2=P.ctx.createOscillator(); hum2.type="sine"; hum2.frequency.value=200;
+    const humLp=filter("lowpass",300);
+    const humG=gain(0.05);
+    hum.connect(humLp); hum2.connect(humLp); humLp.connect(humG); humG.connect(g);
+    airLfo.start(); hum.start(); hum2.start();
+    g.connect(out); s.start();
+    return function(){ try{s.stop();hum.stop();hum2.stop();airLfo.stop()}catch(e){} g.disconnect(); };
+  },
+  rain(out){
+    const g=gain(1);
+    const hiss=filter("bandpass",3200,0.4);
+    const hs=src(cachedNoise("w6",whiteGen,6));
+    const hg=gain(0.5);
+    hs.connect(hiss); hiss.connect(hg); hg.connect(g);
+    const body=filter("lowpass",2200);
+    const bs=src(cachedNoise("p7",pinkGen,7));
+    const bg=gain(0.8);
+    bs.connect(body); body.connect(bg); bg.connect(g);
+    const rumble=filter("lowpass",180);
+    const rs=src(cachedNoise("b8",brownGen,8));
+    const rg=gain(0.55);
+    rs.connect(rumble); rumble.connect(rg); rg.connect(g);
+    const modS=src(cachedNoise("w9",whiteGen,9),0.06);
+    const modG=gain(0.28);
+    modS.connect(modG); modG.connect(rg.gain);
+    g.connect(out); hs.start(); bs.start(); rs.start(); modS.start();
+    return function(){ try{hs.stop();bs.stop();rs.stop();modS.stop()}catch(e){} g.disconnect(); };
+  },
+  car(out){
+    const g=gain(1);
+    const s=src(cachedNoise("b8",brownGen,8));
+    const lp=filter("lowpass",450);
+    const rg=gain(0.85);
+    s.connect(lp); lp.connect(rg); rg.connect(g);
+    const eng=P.ctx.createOscillator(); eng.type="sine"; eng.frequency.value=55;
+    const eg=gain(0.06);
+    eng.connect(eg); eg.connect(g); eng.start();
+    const lfo=P.ctx.createOscillator(); lfo.type="sine"; lfo.frequency.value=0.15;
+    const lg=gain(0.12);
+    lfo.connect(lg); lg.connect(rg.gain); lfo.start();
+    g.connect(out); s.start();
+    return function(){ try{s.stop();eng.stop();lfo.stop()}catch(e){} g.disconnect(); };
+  },
+  womb(out){
+    const g=gain(1);
+    const lp=filter("lowpass",450);
+    const s=src(cachedRhythm("womb",buildWombBuffer));
+    s.connect(lp); lp.connect(g); g.connect(out); s.start();
+    const ws=src(cachedNoise("b8",brownGen,8));
+    const wlp=filter("lowpass",350);
+    const wg=gain(0.4);
+    const wlfo=P.ctx.createOscillator(); wlfo.type="sine"; wlfo.frequency.value=0.18;
+    const wlg=gain(0.22);
+    wlfo.connect(wlg); wlg.connect(wg.gain);
+    ws.connect(wlp); wlp.connect(wg); wg.connect(g);
+    ws.start(); wlfo.start();
+    return function(){ try{s.stop();ws.stop();wlfo.stop()}catch(e){} g.disconnect(); };
+  },
+  train(out){
+    const g=gain(1);
+    const lp=filter("lowpass",520);
+    const s=src(cachedRhythm("train",buildTrainBuffer));
+    s.connect(lp); lp.connect(g); g.connect(out); s.start();
+    return function(){ try{s.stop()}catch(e){} g.disconnect(); };
+  },
+  purr(out){
+    const g=gain(1);
+    const s=src(cachedNoise("b8",brownGen,8));
+    const lp=filter("lowpass",380);
+    const pg=gain(0.6);
+    s.connect(lp); lp.connect(pg); pg.connect(g);
+    const purr=P.ctx.createOscillator(); purr.type="sine"; purr.frequency.value=27;
+    const purrG=gain(0.3);
+    purr.connect(purrG); purrG.connect(pg.gain);
+    const breath=P.ctx.createOscillator(); breath.type="sine"; breath.frequency.value=0.5;
+    const breathG=gain(0.2);
+    breath.connect(breathG); breathG.connect(pg.gain);
+    const sub=P.ctx.createOscillator(); sub.type="sine"; sub.frequency.value=27;
+    const subG=gain(0.05);
+    sub.connect(subG); subG.connect(g);
+    purr.start(); breath.start(); sub.start();
+    g.connect(out); s.start();
+    return function(){ try{s.stop();purr.stop();breath.stop();sub.stop()}catch(e){} g.disconnect(); };
+  }
+};
+function silentWavUrl(){
+  const sr=8000, n=sr;
+  const buf=new ArrayBuffer(44+n), v=new DataView(buf);
+  const w=function(o,s){ for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i)); };
+  w(0,"RIFF"); v.setUint32(4,36+n,true); w(8,"WAVE");
+  w(12,"fmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,sr,true); v.setUint32(28,sr,true); v.setUint16(32,1,true); v.setUint16(34,8,true);
+  w(36,"data"); v.setUint32(40,n,true);
+  for(let i=0;i<n;i++) v.setUint8(44+i,0x80);
+  return URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));
+}
+function startSilence(){
+  if(P.silentAudio){ P.silentAudio.play().catch(()=>{}); return; }
+  P.silentAudio=document.getElementById("silence");
+  P.silentAudio.volume=0.002;
+  try{ P.silentAudio.src=silentWavUrl(); }catch(e){}
+  P.silentAudio.play().catch(()=>{});
+}
+function ensureCtx(){
+  try{
+    if(P.ctx){ if(P.ctx.state==="suspended") P.ctx.resume().catch(()=>{}); return; }
+    P.ctx=new (window.AudioContext||window.webkitAudioContext)();
+    P.master=gain(P.volume/100);
+    P.fadeNode=gain(1);
+    P.fadeNode.connect(P.master); P.master.connect(P.ctx.destination);
+    setTimeout(function(){
+      try{
+        cachedNoise("w6",whiteGen,6); cachedNoise("p6",pinkGen,6);
+        cachedNoise("p7",pinkGen,7); cachedNoise("b8",brownGen,8);
+        cachedNoise("w9",whiteGen,9);
+        cachedRhythm("womb",buildWombBuffer);
+        cachedRhythm("train",buildTrainBuffer);
+      }catch(e){}
+    },300);
+    if(P.ctx.state==="suspended") P.ctx.resume().catch(()=>{});
+    startSilence();
+  }catch(e){ P.ctx=null; }
+}
+function fadeOutAndStop(c,fast){
+  if(!c||c._gone){ try{ c&&c.stop&&c.stop(); }catch(e){} return; }
+  if(!c.gain){ try{ c.stop&&c.stop(); }catch(e){} c._gone=true; return; }
+  try{
+    const g=c.gain;
+    const now=P.ctx.currentTime;
+    g.gain.cancelScheduledValues(now);
+    g.gain.setValueAtTime(g.gain.value,now);
+    g.gain.linearRampToValueAtTime(0.0001, now+(fast?0.35:1.1));
+    if(c.stopT) clearTimeout(c.stopT); /* повторный стоп не плодит дубли таймера */
+    c.stopT=setTimeout(function(){
+      try{ c.stop(); }catch(e){}
+      try{ g.disconnect(); }catch(e){}
+      c._gone=true;
+    }, fast?500:1400);
+    P.timers.push(c.stopT);
+    if(P.timers.length>24) P.timers=P.timers.slice(-12);
+  }catch(e){}
+}
+/* состояние плеера — в объекте P выше; звук дыхания (если добавить) идёт мимо P.master */
+
+
+function play(key){
+  ensureCtx();
+  if(P.current && P.current.key===key){ stopSound(); return; }
+  if(P.current) fadeOutAndStop(P.current,false);
+  P.current=null;
+  var def=SOUNDS.filter(function(s){ return s.key===key; })[0];
+  if(!def) return;
+  if(P.ctx){
+    var g=gain(0.0001); g.connect(P.fadeNode);
+    var stopFn=builders[key](g);
+    P.current={key:key,gain:g,stop:stopFn};
+    var now=P.ctx.currentTime;
+    g.gain.cancelScheduledValues(now);
+    g.gain.setValueAtTime(0.0001,now);
+    g.gain.linearRampToValueAtTime(def.level,now+1.4);
+  } else {
+    P.current={key:key,gain:null,stop:null};
+  }
+  armAuto();
+}
+function stopSound(){
+  if(P.autoT){ clearTimeout(P.autoT); P.autoT=null; }
+  if(P.current){ var c=P.current; P.current=null; fadeOutAndStop(c,false); }
+  if(P.ctx&&P.fadeNode){ try{ var n=P.ctx.currentTime; P.fadeNode.gain.cancelScheduledValues(n); P.fadeNode.gain.setValueAtTime(1,n); }catch(e){} }
+}
+function armAuto(){
+  if(P.autoT){ clearTimeout(P.autoT); P.autoT=null; }
+  if(!P.autoMin||!P.current) return;
+  P.autoT=setTimeout(function(){
+    P.autoT=null;
+    if(P.current){ var c=P.current; P.current=null; fadeOutAndStop(c,false); }
+    toast("Таймер: звук выключен");
+  },P.autoMin*60000);
+}
+window.addEventListener("beforeunload",function(){
+  try{
+    if(P.autoT) clearTimeout(P.autoT);
+    P.timers.forEach(function(t){ clearTimeout(t); });
+    P.timers=[];
+  }catch(e){}
+});
+
+
+/* =====================================================================
+   «Дневник» v2: профили (kids) -> события (EV-реестр) -> аналитика.
+   Сон — ОДНО событие (ts=начало, end=конец или null), связь по id.
+   Новый тип события: одна запись в EV (label/icon/form/line).
+   ===================================================================== */
+
+/* ---------- данные и миграция ---------- */
+var SND_KEYS=["pink","white","shush","dryer","rain","car","womb","train","purr"];
+var MOOD_KINDS=["calm","funny","fussy","cry","awake"];
+function validSnd(s){ return SND_KEYS.indexOf(s)>=0?s:null; }
+function migrate(d){
+  if(!d||typeof d!=="object"||Array.isArray(d)) return null;
+  var kids;
+  if(d.v===1){
+    kids=[{id:"k1",name:(d.baby&&d.baby.name)||"",birth:(d.baby&&d.baby.birth)||"",photo:(d.baby&&d.baby.photo)||null}];
+  } else if(d.v===2||d.v===3){
+    kids=(Array.isArray(d.kids)?d.kids:[]).map(function(k){
+      return {id:String((k&&k.id)||""),name:(k&&k.name)||"",birth:(k&&k.birth)||"",photo:(k&&k.photo)||null};
+    }).filter(function(k){ return k.id; });
+  }
+  if(!kids||!kids.length) return null;
+  var events=Array.isArray(d.events)?d.events:[];
+  var raw=events.filter(function(e){ return e&&typeof e==="object"&&isFinite(Number(e.ts)); })
+    .sort(function(a,b){ return Number(a.ts)-Number(b.ts); });
+  var out=[];
+  var openSleep=null;
+  for(var i=0;i<raw.length;i++){
+    var e=raw[i];
+    var kid=String(e.kid||kids[0].id);
+    var known=false;
+    for(var j=0;j<kids.length;j++) if(kids[j].id===kid){ known=true; break; }
+    if(!known) kid=kids[0].id;
+    var ts=Number(e.ts);
+    var id=String(e.id||("m"+i+"-"+ts));
+    if(e.t==="sleep_start"||e.t==="sleep"){
+      if(e.t==="sleep"&&isFinite(Number(e.end))&&Number(e.end)>ts&&Number(e.end)-ts<86400000){
+        out.push({id:id,kid:kid,t:"sleep",ts:ts,end:Number(e.end),sound:validSnd(e.sound),note:String(e.note||"")});
+      } else {
+        openSleep={id:id,kid:kid,t:"sleep",ts:ts,end:null,sound:validSnd(e.sound),note:String(e.note||"")};
+        out.push(openSleep);
+      }
+    } else if(e.t==="sleep_end"){
+      if(openSleep&&openSleep.kid===kid&&ts>openSleep.ts&&ts-openSleep.ts<86400000) openSleep.end=ts;
+      openSleep=null;
+    } else if(e.t==="feed"){
+      out.push({id:id,kid:kid,t:"feed",ts:ts,
+        kind:["bf","formula","mixed"].indexOf(e.kind)>=0?e.kind:"bf",
+        side:e.side==="R"?"R":e.side==="L"?"L":null,
+        dur:Number(e.dur)||null,ml:Number(e.ml)||null,note:String(e.note||"")});
+    } else if(e.t==="diaper"){
+      out.push({id:id,kid:kid,t:"diaper",ts:ts,
+        kind:["wet","dirty","both"].indexOf(e.kind)>=0?e.kind:"wet",note:String(e.note||"")});
+    } else if(e.t==="mood"){
+      out.push({id:id,kid:kid,t:"mood",ts:ts,
+        kind:MOOD_KINDS.indexOf(e.kind)>=0?e.kind:"calm",note:String(e.note||"")});
+    }
+  }
+  var activeId=(d.activeId&&kids.some(function(k){ return k.id===d.activeId; }))?d.activeId:kids[0].id;
+  return {v:3,kids:kids,activeId:activeId,events:out};
+}
+function fresh(){ return {v:3,kids:[{id:"k1",name:"",birth:"",photo:null}],activeId:"k1",events:[]}; }
+function load(){
+  try{
+    var raw=localStorage.getItem("zdy-data");
+    if(raw){ var m=migrate(JSON.parse(raw)); if(m) return m; }
+  }catch(e){}
+  return fresh();
+}
+var D=load();
+var quotaWarned=false;
+function checkQuota(){
+  if(quotaWarned) return;
+  try{
+    var u=0,i,k;
+    for(i=0;i<localStorage.length;i++){
+      k=localStorage.key(i);
+      if(k&&k.indexOf("zdy-")===0) u+=(localStorage.getItem(k)||"").length;
+    }
+    var pct=u/(5*1024*1024)*100;
+    if(pct>80){ quotaWarned=true; toast("Хранилище заполнено на "+Math.round(pct)+"% — скачайте резервную копию"); }
+  }catch(e){}
+}
+function save(){
+  try{ localStorage.setItem("zdy-data",JSON.stringify(D)); checkQuota(); }
+  catch(e){
+    try{
+      var stripped=JSON.parse(JSON.stringify(D));
+      stripped.kids.forEach(function(k){ k.photo=null; });
+      localStorage.setItem("zdy-data",JSON.stringify(stripped));
+      toast("Хранилище переполнено: фото убраны, записи сохранены");
+    }catch(e2){ toast("Не удалось сохранить — хранилище переполнено"); }
+  }
+}
+function storageInfo(){
+  try{
+    var s=localStorage.getItem("zdy-data")||"";
+    var b=new Blob([s]).size;
+    var pct=Math.min(100,Math.round(b/(5*1024*1024)*100));
+    var base=b<1024?b+" Б":(b<1048576?(b/1024).toFixed(1)+" КБ":(b/1048576).toFixed(2)+" МБ");
+    return base+" · ~"+pct+"%";
+  }catch(e){ return "?"; }
+}
+
+/* ---------- утилиты ---------- */
+function $(id){ return document.getElementById(id); }
+function uid(){ return "e"+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function pad(n){ return (n<10?"0":"")+n; }
+function hhmm(ts){ var d=new Date(ts); return pad(d.getHours())+":"+pad(d.getMinutes()); }
+function dayStart(ts){ var d=new Date(ts); d.setHours(0,0,0,0); return d.getTime(); }
+function ymd(ts){ var d=new Date(ts); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function fmtDur(ms){
+  var m=Math.round(ms/60000); var h=Math.floor(m/60), r=m%60;
+  if(h===0) return r+" мин";
+  return h+" ч "+pad(r)+" мин";
+}
+function fmtDur0(ms){ return ms<60000?"< 1 мин":fmtDur(ms); }
+function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function plural(n,a,b,c){ var m10=n%10,m100=n%100; if(m10===1&&m100!==11) return a; if(m10>=2&&m10<=4&&(m100<10||m100>=20)) return b; return c; }
+var MONTHS_R=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+var WD_R=["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
+function ageStr(kid){
+  if(!kid||!kid.birth) return "";
+  var b=new Date(kid.birth+"T00:00:00"), n=new Date();
+  var yy=n.getFullYear()-b.getFullYear(), m=n.getMonth()-b.getMonth(), dd=n.getDate()-b.getDate();
+  if(dd<0){ m--; dd+=new Date(n.getFullYear(),n.getMonth(),0).getDate(); }
+  if(m<0){ yy--; m+=12; }
+  if(yy===0&&m===0) return dd+" "+plural(dd,"день","дня","дней");
+  var parts=[];
+  if(yy>0) parts.push(yy+" "+plural(yy,"год","года","лет"));
+  if(m>0) parts.push(m+" "+plural(m,"месяц","месяца","месяцев"));
+  if(yy===0&&dd>0) parts.push(dd+" "+plural(dd,"день","дня","дней"));
+  return parts.join(" ");
+}
+
+/* ---------- активный ребёнок ---------- */
+function cur(){ return D.kids.filter(function(k){ return k.id===D.activeId; })[0]||null; }
+function evOfKid(e){ return e.kid===D.activeId; }
+
+/* ---------- события ---------- */
+function addEvent(t,ts,extra){
+  var e={id:uid(),kid:D.activeId,t:t,ts:ts};
+  if(extra) for(var k in extra) if(extra[k]!==undefined) e[k]=extra[k];
+  D.events.push(e); save(); return e;
+}
+function evById(id){ return D.events.filter(function(e){ return e.id===id; })[0]||null; }
+function delEvent(id){ D.events=D.events.filter(function(e){ return e.id!==id; }); save(); }
+function sorted(){ return D.events.filter(evOfKid).sort(function(a,b){ return a.ts-b.ts; }); }
+function activeSleep(){
+  var arr=sorted();
+  for(var i=arr.length-1;i>=0;i--){ if(arr[i].t==="sleep"&&!arr[i].end) return arr[i]; }
+  return null;
+}
+function sleepSegments(dayTs){
+  var a=dayStart(dayTs), b=a+86400000, out=[], arr=sorted();
+  for(var i=0;i<arr.length;i++){
+    var e=arr[i];
+    if(e.t!=="sleep") continue;
+    var end=e.end;
+    if(!end){ if(e.ts>=b) continue; end=Math.min(Date.now(),b); }
+    var s=Math.max(e.ts,a), en=Math.min(end,b);
+    if(en<=s) continue;
+    var cuts=[];
+    [6,22].forEach(function(h){
+      var t=new Date(s); t.setHours(h,0,0,0);
+      if(t.getTime()<=s) t.setTime(t.getTime()+86400000);
+      if(t.getTime()<en) cuts.push(t.getTime());
+    });
+    cuts.sort(function(x,y){ return x-y; });
+    var prev=s;
+    cuts.forEach(function(c){ if(c>prev&&c<en){ out.push({start:prev,end:c,snd:e.sound||null,night:isNight(prev)}); prev=c; } });
+    if(en>prev) out.push({start:prev,end:en,snd:e.sound||null,night:isNight(prev)});
+  }
+  return out;
+}
+function isNight(s){ var h=new Date(s).getHours(); return h>=22||h<6; }
+function ofDay(t,dayTs){ var a=dayStart(dayTs),b=a+86400000; return sorted().filter(function(e){ return e.t===t&&e.ts>=a&&e.ts<b; }); }
+function eventsOf(dayTs){ var a=dayStart(dayTs),b=a+86400000; return sorted().filter(function(e){ return e.ts>=a&&e.ts<b; }); }
+function moodOf(dayTs){ var m=ofDay("mood",dayTs); return m.length?m[m.length-1]:null; }
+
+/* ---------- реестр типов событий ----------
+   Новый тип: {label, icon, form(e), line(e)} — и он работает везде. */
+var SND_NAMES={pink:"Розовый шум",white:"Белый шум",shush:"Шшш",dryer:"Фен",rain:"Дождь",car:"Машина",womb:"Сердце",train:"Поезд",purr:"Кот"};
+var MOOD_LIST=[["calm","Спокойный"],["funny","Весёлый"],["fussy","Капризничает"],["cry","Плачет"],["awake","Возбуждён"]];
+var MOOD_EMOJI={calm:"😊",funny:"😄",fussy:"😣",cry:"😢",awake:"🤩"};
+var KIND_DIAPER={wet:"Мокрый",dirty:"Грязный",both:"Мокрый + грязный"};
+var KIND_FEED={bf:"Грудное",formula:"Смесь",mixed:"Смешанное"};
+
+
+var EV={
+  sleep:{label:"Сон",icon:"🌙",form:sleepForm,line:sleepLine},
+  feed:{label:"Кормление",icon:"🍼",form:feedForm,line:feedLine},
+  diaper:{label:"Подгузник",icon:"🧷",form:diaperForm,line:diaperLine},
+  mood:{label:"Настроение",icon:"💛",form:moodForm,line:moodLine}
+};
+function evCat(t){ return t==="sleep"?"sleep":t; }
+function sleepLine(e){
+  var parts=[], sep="\u2009·\u2009";
+  if(e.end){
+    var dur=e.end-e.ts;
+    if(dur<60000) parts.push("< 1 мин");
+    else { parts.push(fmtDur(dur)); parts.push(hhmm(e.ts)+"–"+hhmm(e.end)); }
+  }
+  else parts.push("в процессе · с "+hhmm(e.ts));
+  if(e.sound) parts.push("звук: "+(SND_NAMES[e.sound]||e.sound));
+  return parts.join(sep);
+}
+function feedLine(e){
+  var parts=[];
+  if(KIND_FEED[e.kind]) parts.push(KIND_FEED[e.kind]);
+  if(e.side) parts.push(e.side==="L"?"левая":"правая");
+  if(e.dur) parts.push(e.dur+" мин");
+  if(e.ml) parts.push(e.ml+" мл");
+  return parts.join(" · ");
+}
+function diaperLine(e){ return KIND_DIAPER[e.kind]||""; }
+function moodLine(e){ return (MOOD_LIST.filter(function(x){ return x[0]===e.kind; })[0]||["",""])[1]; }
+
+/* ---------- «Сегодня» ---------- */
+function renderToday(){
+  var k=cur();
+  $("babyName").textContent=k&&k.name?k.name:"Малыш";
+  $("babyAge").textContent=k?ageStr(k):"";
+  var av=$("avatar");
+  if(k&&k.photo){ av.innerHTML='<img alt="" src="'+k.photo+'">'; } else { av.textContent="🧸"; }
+  var now=new Date(), h=now.getHours();
+  $("todayDate").textContent=(h<5?"Доброй ночи":h<12?"Доброе утро":h<18?"Добрый день":"Добрый вечер")+", "+now.getDate()+" "+MONTHS_R[now.getMonth()]+", "+WD_R[now.getDay()];
+  var segs=sleepSegments(now.getTime());
+  var slp=0; for(var i=0;i<segs.length;i++) slp+=segs[i].end-segs[i].start;
+  var scnt=Math.max(ofDay("sleep",now.getTime()).length, segs.filter(function(g){ return g.end-g.start>0; }).length);
+  var feeds=ofDay("feed",now.getTime()), diaps=ofDay("diaper",now.getTime()), mood=moodOf(now.getTime());
+  var moodLbl=mood?(MOOD_LIST.filter(function(x){ return x[0]===mood.kind; })[0]||["",""])[1]:"";
+  $("sumline").innerHTML=
+    '<span class="chip">🌙 '+(slp>0?fmtDur0(slp):"—")+' <small>· '+scnt+" "+plural(scnt,"сон","сна","снов")+'</small></span>'+
+    '<span class="chip">🍼 '+(feeds.length||"—")+" "+plural(feeds.length,"кормление","кормления","кормлений")+'</span>'+
+    '<span class="chip">🧷 '+(diaps.length||"—")+" "+plural(diaps.length,"подгузник","подгузника","подгузников")+'</span>'+
+    '<span class="chip">'+(mood?MOOD_EMOJI[mood.kind]+" "+moodLbl:"💛 —")+'</span>';
+  var as=activeSleep();
+  if(as){
+    $("activeCard").classList.remove("hidden");
+    $("activeSnd").textContent=as.sound?("Звук: "+(SND_NAMES[as.sound]||as.sound)):"Звук не включён";
+    var r1="";
+    if(as.sound) r1+='<button class="btn" id="activeSndOff">Выключить звук</button>';
+    r1+='<button class="btn" id="activeCancel">Отменить сон</button>';
+    r1+='<button class="btn primary" id="activeWake">Проснулся</button>';
+    $("activeRow1").innerHTML=r1;
+    $("activeWake").onclick=function(){
+      var a2=activeSleep(); if(!a2) return;
+      a2.end=Date.now(); save();
+      if(P.current) stopSound();
+      renderAll(); toast("Проснулся! Сон записан");
+    };
+    if(as.sound) $("activeSndOff").onclick=function(){ stopSound(); renderAll(); toast("Звук выключен"); };
+    $("activeCancel").onclick=function(){
+      var a3=activeSleep(); if(!a3) return;
+      delEvent(a3.id);
+      if(P.current) stopSound();
+      renderAll(); toast("Запись о сне отменена");
+    };
+    tickActive();
+  } else {
+    $("activeCard").classList.add("hidden");
+  }
+  var evs=eventsOf(now.getTime());
+  $("todayList").innerHTML=evs.length?evs.map(evHTML).join(""):'<div class="empty">Нажмите «Засыпает», когда малыш уснёт —<br>остальное посчитаем сами.</div>';
+  $("todaySched").innerHTML=schedHTML(now.getTime());
+  $("todayWake").innerHTML=wakeChipHTML(now.getTime());
+}
+function tickActive(){
+  var as=activeSleep();
+  if(as){
+    var ms=Date.now()-as.ts;
+    var m=Math.floor(ms/60000), s=Math.floor(ms/1000)%60;
+    var el=$("activeTm"); if(el) el.textContent=pad(Math.floor(m/60))+":"+pad(m%60)+":"+pad(s);
+  }
+  var wc=$("todayWake");
+  if(wc){ var h=wakeChipHTML(Date.now()); if(wc.innerHTML!==h) wc.innerHTML=h; }
+}
+
+/* ---------- лента ---------- */
+function dayTitle(ts){
+  var today=ymd(Date.now())===ymd(ts);
+  if(today) return "Сегодня";
+  if(ymd(Date.now()-86400000)===ymd(ts)) return "Вчера";
+  var d=new Date(ts);
+  return d.getDate()+" "+MONTHS_R[d.getMonth()];
+}
+function evHTML(e){
+  var cat=evCat(e.t);
+  var def=EV[cat]||{label:"Событие",icon:"❔"};
+  var l1=def.label;
+  if(cat==="sleep") l1=e.end?"Сон":"Засыпает";
+  var l2=def.line?def.line(e):"";
+  var l2h=esc(l2);
+  if(cat==="sleep"&&e.sound){
+    var nm=SND_NAMES[e.sound]||e.sound;
+    l2h=l2h.replace(/звук: .*$/,'<span class="sndtag">\ud83d\udd0a '+esc(nm)+'</span>');
+  }
+  return '<div class="ev" data-id="'+e.id+'"><div class="ic">'+def.icon+'</div><div class="body"><div class="l1">'+l1+'</div><div class="l2">'+hhmm(e.ts)+(l2?"\u2009·\u2009"+l2h:"")+'</div>'+(e.note?'<div class="note">'+esc(e.note)+'</div>':"")+'</div></div>';
+}
+function renderFeed(){
+  var evs=sorted().slice(-100).reverse();
+  var html="", lastDay="";
+  evs.forEach(function(e){
+    var dy=ymd(e.ts);
+    if(dy!==lastDay){ html+='<div class="dh">'+dayTitle(e.ts)+'</div>'; lastDay=dy; }
+    html+=evHTML(e);
+  });
+  $("feedList").innerHTML=html||'<div class="empty">Пока пусто. Записывайте события —<br>они появятся здесь.</div>';
+}
+
+/* ---------- режим дня (24 часа) ---------- */
+function schedHTML(dayTs){
+  var a=dayStart(dayTs);
+  var segs=sleepSegments(a);
+  var feeds=ofDay("feed",a);
+  var nowTs=Date.now(), isToday=dayStart(nowTs)===a;
+  var html='<div class="sched"><div class="night" style="left:0;width:25%"></div><div class="night" style="left:'+(22/24*100).toFixed(2)+'%;width:'+(2/24*100).toFixed(2)+'%"></div>';
+  segs.forEach(function(g){
+    var l=(g.start-a)/86400000*100, w=Math.max((g.end-g.start)/86400000*100,0.8);
+    html+='<div class="sblk'+(g.night?" n":"")+'" style="left:'+l.toFixed(2)+'%;width:'+w.toFixed(2)+'%"></div>';
+  });
+  feeds.forEach(function(f){
+    html+='<div class="fdot" style="left:'+((f.ts-a)/86400000*100).toFixed(2)+'%"></div>';
+  });
+  if(isToday){
+    html+='<div class="nowline" style="left:'+((nowTs-a)/86400000*100).toFixed(2)+'%"></div>';
+  }
+  html+='</div><div class="sclab"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>';
+  html+='<div class="hint">Блоки — сон, точки — кормления, тёмное — ночь 22:00–06:00</div>';
+  return html;
+}
+function ageMonths(kid){
+  if(!kid||!kid.birth) return null;
+  var b=new Date(kid.birth+"T00:00:00");
+  if(isNaN(b.getTime())||b.getTime()>Date.now()) return null;
+  return (Date.now()-b.getTime())/(30.4375*86400000);
+}
+function wakeGuide(m){
+  if(m===null) return null;
+  if(m<3) return "1–1,5 ч";
+  if(m<6) return "1,5–2 ч";
+  if(m<9) return "2–3 ч";
+  if(m<12) return "2,5–3,5 ч";
+  if(m<18) return "3–4 ч";
+  return "4–6 ч";
+}
+function wakeChipHTML(dayTs){
+  var nowTs=Date.now(), isToday=dayStart(nowTs)===dayStart(dayTs);
+  var segs=sleepSegments(dayTs);
+  if(!isToday){
+    var tot=0; segs.forEach(function(g){ tot+=g.end-g.start; });
+    var t0=(tot>0?fmtDur0(tot):"—");
+    return '<span title="Сон за день: '+t0+'">🌙 '+t0+' за день</span>';
+  }
+  var as=activeSleep(), lastEnd=null;
+  segs.forEach(function(g){ if(!lastEnd||g.end>lastEnd) lastEnd=g.end; });
+  var g=wakeGuide(ageMonths(cur()));
+  var tail=g?(' (ориентир: до '+g+' — не норматив)'):"";
+  if(as&&as.ts<=nowTs){ var t1=fmtDur(nowTs-as.ts); return '<span title="Спит уже '+t1+tail+'">🌙 спит уже '+t1+'</span>'; }
+  if(lastEnd&&lastEnd<=nowTs){ var t2=fmtDur(nowTs-lastEnd); return '<span title="Бодрствует '+t2+tail+'">⏱ бодрствует '+t2+'</span>'; }
+  return '<span title="Сейчас '+hhmm(nowTs)+'">⏱ '+hhmm(nowTs)+'</span>';
+}
+
+/* ---------- история ---------- */
+var histDay=Date.now();
+function renderHistory(){
+  var a=dayStart(histDay);
+  var evs=eventsOf(a);
+  var same=ymd(a)===ymd(Date.now());
+  var nd=new Date(a);
+  $("dLabel").textContent=same?"Сегодня":nd.getDate()+" "+MONTHS_R[nd.getMonth()];
+  $("dSub").textContent=WD_R[nd.getDay()];
+  var segs=sleepSegments(a);
+  var slp=0,slpN=0,slpD=0,longest=0;
+  segs.forEach(function(g){ var dur=g.end-g.start; slp+=dur; if(g.night) slpN+=dur; else slpD+=dur; if(dur>longest) longest=dur; });
+  var feeds=ofDay("feed",a), diaps=ofDay("diaper",a), mood=moodOf(a);
+  var scnt=Math.max(ofDay("sleep",a).length, segs.filter(function(g){ return g.end-g.start>0; }).length);
+  var head='<div class="statline"><span>🌙 Сон всего</span><b>'+(slp>0?fmtDur0(slp):"—")+" · "+scnt+" "+plural(scnt,"сон","сна","снов")+'</b></div>';
+  head+='<div class="statline"><span>Ночью / днём</span><b>'+(slp>0?fmtDur(slpN)+" / "+fmtDur(slpD):"—")+'</b></div>';
+  if(slp>0) head+='<div class="statline"><span>Самый длинный сон</span><b>'+fmtDur(longest)+'</b></div>';
+  if(feeds.length>1){
+    var gaps=[];
+    for(var i=1;i<feeds.length;i++) gaps.push(feeds[i].ts-feeds[i-1].ts);
+    head+='<div class="statline"><span>🍼 Кормления</span><b>'+feeds.length+" · интервал ~"+fmtDur(gaps.reduce(function(x,y){ return x+y; },0)/gaps.length)+'</b></div>';
+  } else {
+    head+='<div class="statline"><span>🍼 Кормления</span><b>'+(feeds.length||"—")+'</b></div>';
+  }
+  var wet=0,dirty=0,both=0;
+  diaps.forEach(function(x){ if(x.kind==="wet") wet++; else if(x.kind==="dirty") dirty++; else both++; });
+  if(diaps.length>1) head+='<div class="statline"><span>🧷 Подгузники</span><b>'+diaps.length+" · мокрых "+wet+", грязных "+dirty+(both?", оба "+both:"")+'</b></div>';
+  else head+='<div class="statline"><span>🧷 Подгузники</span><b>'+(diaps.length||"—")+'</b></div>';
+  head+='<div class="statline"><span>💛 Настроение</span><b>'+(mood?MOOD_EMOJI[mood.kind]+" "+(MOOD_LIST.filter(function(x){ return x[0]===mood.kind; })[0]||["",""])[1]:"—")+'</b></div>';
+  $("dayList").innerHTML=head+(evs.length?'<div style="margin-top:8px">'+evs.map(evHTML).join("")+'</div>':'<div class="empty">В этот день записей нет.</div>');
+  $("histSched").innerHTML=schedHTML(a);
+  $("histWake").innerHTML=wakeChipHTML(a);
+  renderStats();
+}
+
+/* ---------- статистика за 7/30 дней ----------
+   Средние считаются по ВСЕМ дням окна (день без записей = 0) — так честно. */
+var statRange=7;
+function renderStats(){
+  $("stat7").classList.toggle("on",statRange===7);
+  $("stat30").classList.toggle("on",statRange===30);
+  $("statsSum").textContent="Статистика за "+statRange+" дней";
+  var base=dayStart(Date.now());
+  var totDay=0,totNight=0,totFeeds=0,totDiaps=0,wet=0,dirty=0,both=0,totMl=0,longest=0;
+  var intervals=[],lastFeedTs=null,moods={},anyData=0,totEv=0;
+  var perDay=[];
+  for(var d=0;d<statRange;d++){
+    var dd=base-d*86400000;
+    var sg=sleepSegments(dd);
+    var fs=ofDay("feed",dd), di=ofDay("diaper",dd), mo=moodOf(dd);
+    var sd=0,sn=0,dl=0;
+    sg.forEach(function(g){ var dur=g.end-g.start; if(g.night) sn+=dur; else sd+=dur; if(dur>dl) dl=dur; });
+    totDay+=sd; totNight+=sn;
+    if(dl>longest) longest=dl;
+    totFeeds+=fs.length; totDiaps+=di.length;
+    di.forEach(function(x){ if(x.kind==="wet") wet++; else if(x.kind==="dirty") dirty++; else both++; });
+    fs.forEach(function(f){ if(f.ml) totMl+=f.ml; if(lastFeedTs!==null&&f.ts>lastFeedTs) intervals.push(f.ts-lastFeedTs); lastFeedTs=f.ts; });
+    if(mo) moods[mo.kind]=(moods[mo.kind]||0)+1;
+    var evs=eventsOf(dd).length; totEv+=evs;
+    if(evs>0) anyData++;
+    perDay.push({dd:dd,sleep:sd+sn,feeds:fs.length,diaps:di.length,evs:evs});
+  }
+  var st="";
+  if(totEv===0){ st='<div class="empty">Записей пока нет — статистика появится,<br>как только начнёте вести дневник.</div>'; }
+  else {
+    st+='<div class="statline"><span>🌙 Сон в сутки</span><b>'+fmtDur((totDay+totNight)/statRange)+" <small>(день "+fmtDur(totDay/statRange)+", ночь "+fmtDur(totNight/statRange)+")</small></b></div>";
+    if(totDay+totNight>0) st+='<div class="statline"><span>Самый длинный сон</span><b>'+fmtDur(longest)+'</b></div>';
+    st+='<div class="statline"><span>🍼 Кормлений в сутки</span><b>'+(totFeeds/statRange).toFixed(1)+'</b></div>';
+    if(intervals.length) st+='<div class="statline"><span>Интервал между кормлениями</span><b>~'+fmtDur(intervals.reduce(function(x,y){ return x+y; },0)/intervals.length)+'</b></div>';
+    if(totMl>0) st+='<div class="statline"><span>Смеси всего</span><b>'+totMl+" мл"+'</b></div>';
+    st+='<div class="statline"><span>🧷 Подгузников в сутки</span><b>'+(totDiaps/statRange).toFixed(1)+" <small>(мокрых "+wet+", грязных "+dirty+(both?", оба "+both:"")+")</small></b></div>";
+    var topK=null,topN=0;
+    for(var mk in moods){ if(moods[mk]>topN){ topN=moods[mk]; topK=mk; } }
+    if(topK) st+='<div class="statline"><span>💛 Чаще всего</span><b>'+MOOD_EMOJI[topK]+" "+(MOOD_LIST.filter(function(x){ return x[0]===topK; })[0]||["",""])[1]+" ("+topN+" "+plural(topN,"раз","раза","раз")+")</b></div>";
+    st+='<div class="statline"><span>Дней с записями</span><b>'+anyData+" из "+statRange+" · записей: "+totEv+'</b></div>';
+    st+='<div class="hint">Средние — за все '+statRange+' дней окна; дни без записей считаются нулями.</div>';
+    if(statRange===7){
+      st+='<table class="dtable">';
+      perDay.forEach(function(p){
+        st+='<tr><td>'+new Date(p.dd).getDate()+" "+MONTHS_R[new Date(p.dd).getMonth()]+'</td><td>'+(p.sleep?fmtDur(p.sleep):"—")+'</td><td>🍼 '+(p.feeds||"—")+" · 🧷 "+(p.diaps||"—")+'</td></tr>';
+      });
+      st+='</table>';
+    }
+  }
+  $("stats").innerHTML=st;
+}
+
+
+/* ---------- листы и формы ---------- */
+function openSheet(id){ $(id).classList.add("on"); $("scrim").classList.add("on"); }
+function closeSheets(){ ["profileSheet","soundSheet","editSheet","quickSheet"].forEach(function(s){ $(s).classList.remove("on"); }); $("scrim").classList.remove("on"); }
+
+var editId=null, editType=null;
+function toLocal(ts){ var d=new Date(ts); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes()); }
+function fromLocal(v){ if(!v) return Date.now(); var t=new Date(v).getTime(); return isNaN(t)?Date.now():t; }
+
+function sleepForm(e){
+  var end=e?(e.end?new Date(e.end):null):null;
+  $("editMeta").textContent=!e?"Новый сон":!e.end?"Сон ещё идёт":(e.end===e.ts?"Длительность: < 1 мин · начало и конец совпадают — проверьте время":"Длительность: "+fmtDur0(e.end-e.ts));
+  $("editBody").innerHTML=
+    '<label class="fl">Начало сна</label><input type="datetime-local" id="fStart" value="'+toLocal(e?e.ts:Date.now())+'">'+
+    '<div class="seg2" style="margin-top:10px"><button type="button" id="fEndMode0" class="'+(end?"":"on")+'">Ещё спит</button><button type="button" id="fEndMode1" class="'+(end?"on":"")+'">Уже проснулся</button></div>'+
+    '<div id="fEndWrap" class="'+(end?"":"hidden")+'"><label class="fl">Окончание</label><input type="datetime-local" id="fEnd" value="'+(end?toLocal(end.getTime()):"")+'"><div class="segmini" style="margin-top:6px"><button type="button" id="endNow">сейчас</button><button type="button" id="endM5">−5 мин</button></div></div>'+
+    '<label class="fl">Звук засыпания</label><select id="fSnd">'+
+    '<option value="">— без звука —</option>'+
+    Object.keys(SND_NAMES).map(function(k){ return '<option value="'+k+'"'+(e&&e.sound===k?" selected":"")+'>'+SND_NAMES[k]+'</option>'; }).join("")+
+    '</select>'+
+    '<label class="fl">Комментарий</label><textarea id="fNote">'+esc(e?e.note||"":"")+'</textarea>';
+  $("fEndMode0").onclick=function(){ $("fEndMode0").classList.add("on"); $("fEndMode1").classList.remove("on"); $("fEndWrap").classList.add("hidden"); };
+  $("fEndMode1").onclick=function(){ $("fEndMode1").classList.add("on"); $("fEndMode0").classList.remove("on"); $("fEndWrap").classList.remove("hidden"); };
+  $("endNow").onclick=function(){ pickEnd(Date.now()); };
+  $("endM5").onclick=function(){ pickEnd(Date.now()-5*60000); };
+}
+function pickEnd(ts){
+  $("fEndMode1").classList.add("on"); $("fEndMode0").classList.remove("on");
+  $("fEndWrap").classList.remove("hidden");
+  $("fEnd").value=toLocal(ts);
+}
+function feedForm(e){
+  $("editMeta").textContent=e?feedLine(e):"Новая запись";
+  $("editBody").innerHTML=
+    '<label class="fl">Время</label><input type="datetime-local" id="fTime" value="'+toLocal(e?e.ts:Date.now())+'">'+
+    '<div class="seg" style="margin-top:10px" id="fKind">'+
+    '<button type="button" data-k="bf">Грудное</button><button type="button" data-k="formula">Смесь</button><button type="button" data-k="mixed">Смешанное</button></div>'+
+    '<div id="fSideWrap"><div class="seg2" style="margin-top:8px" id="fSide"><button type="button" data-s="L">Левая</button><button type="button" data-s="R">Правая</button></div></div>'+
+    '<label class="fl">Длительность, мин (необязательно)</label><input type="number" id="fDur" min="1" max="180" value="'+(e&&e.dur?e.dur:"")+'" inputmode="numeric">'+
+    '<label class="fl">Объём смеси, мл (если есть)</label><input type="number" id="fMl" min="0" max="500" step="5" placeholder="мл" value="'+(e&&e.ml?e.ml:"")+'" inputmode="numeric">'+
+    '<div class="segmini" style="margin-top:6px" id="mlPresets"><button type="button" data-ml="60">60 мл</button><button type="button" data-ml="90">90 мл</button><button type="button" data-ml="120">120 мл</button><button type="button" data-ml="150">150 мл</button></div>'+
+    '<label class="fl">Комментарий</label><textarea id="fNote">'+esc(e?e.note||"":"")+'</textarea>';
+  segWire("fKind","k",e?e.kind||"bf":"bf");
+  segWire("fSide","s",e?e.side||"L":"L");
+  syncFSide();
+  Array.prototype.forEach.call($("fKind").querySelectorAll("button"),function(b){ b.addEventListener("click",syncFSide); });
+  Array.prototype.forEach.call($("mlPresets").querySelectorAll("button"),function(b){
+    b.onclick=function(){ $("fMl").value=b.dataset.ml; };
+  });
+}
+function syncFSide(){
+  var kk=segVal("fKind","k");
+  var w=$("fSideWrap"); if(!w) return;
+  w.classList.toggle("hidden",kk==="formula");
+  w.classList.toggle("dim",kk==="mixed");
+}
+function diaperForm(e){
+  $("editMeta").textContent=e?diaperLine(e):"Новая запись";
+  $("editBody").innerHTML=
+    '<label class="fl">Время</label><input type="datetime-local" id="fTime" value="'+toLocal(e?e.ts:Date.now())+'">'+
+    '<div class="seg" style="margin-top:10px" id="fKind"><button type="button" data-k="wet">Мокрый</button><button type="button" data-k="dirty">Грязный</button><button type="button" data-k="both">Оба</button></div>'+
+    '<label class="fl">Комментарий</label><textarea id="fNote">'+esc(e?e.note||"":"")+'</textarea>';
+  segWire("fKind","k",e?e.kind||"wet":"wet");
+}
+function moodForm(e){
+  $("editMeta").textContent=e?(MOOD_EMOJI[e.kind]+" "+moodLine(e)):"Новая запись";
+  $("editBody").innerHTML=
+    '<label class="fl">Время</label><input type="datetime-local" id="fTime" value="'+toLocal(e?e.ts:Date.now())+'">'+
+    '<div class="moods" style="margin-top:10px" id="fKind">'+
+    MOOD_LIST.map(function(m){ return '<button type="button" data-k="'+m[0]+'">'+MOOD_EMOJI[m[0]]+'<i>'+m[1]+'</i></button>'; }).join("")+'</div>'+
+    '<label class="fl">Комментарий (что случилось?)</label><textarea id="fNote">'+esc(e?e.note||"":"")+'</textarea>';
+  segWire("fKind","k",e?e.kind||"calm":"calm");
+}
+function segWire(wrapId,attr,defVal){
+  var wrap=$(wrapId);
+  Array.prototype.forEach.call(wrap.querySelectorAll("button"),function(b){
+    b.onclick=function(){
+      Array.prototype.forEach.call(wrap.querySelectorAll("button"),function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+    };
+    if(b.dataset[attr]===String(defVal)) b.classList.add("on");
+  });
+}
+function segVal(wrapId,attr){ var b=$(wrapId).querySelector("button.on"); return b?b.dataset[attr]:null; }
+
+function openEdit(id){
+  var e=evById(id); if(!e) return;
+  var t=evCat(e.t);
+  var def=EV[t]; if(!def) return;
+  editId=id; editType=t;
+  def.form(e);
+  $("editTitle").textContent=def.label;
+  openSheet("editSheet");
+}
+function openEditAdd(type){
+  var def=EV[type]; if(!def) return;
+  editId=null; editType=type;
+  def.form(null);
+  $("editMeta").textContent="";
+  $("editTitle").textContent=def.label;
+  openSheet("editSheet");
+}
+function saveEdit(){
+  if(editType==="sleep"){
+    var start=fromLocal($("fStart").value);
+    var inProg=!$("fEndMode1").classList.contains("on");
+    var endRaw=$("fEnd").value.trim();
+    var end=inProg||!endRaw?null:fromLocal(endRaw);
+    var endFixed=false;
+    var zeroNote=(end&&end===start), closedDup=false;
+  if(end && end<start){ end=null; inProg=true; endFixed=true; }
+    var snd=$("fSnd").value||null;
+    var note=$("fNote").value.trim();
+    var e=evById(editId);
+    if(!end){
+      var dups=D.events.filter(function(x){ return x.t==="sleep"&&!x.end&&x.kid===D.activeId&&(!e||x.id!==e.id); });
+      dups.forEach(function(x){ x.end=x.ts<start?start:x.ts; });
+      closedDup=dups.length>0;
+    }
+    if(e){ e.ts=start; e.end=end; e.sound=snd; e.note=note; save(); }
+    else addEvent("sleep",start,{end:end,sound:snd,note:note});
+    if(!activeSleep()&&P.current) stopSound();
+  } else if(editType==="feed"){
+    var f={kind:segVal("fKind","k"),side:segVal("fSide","s"),dur:parseInt($("fDur").value,10)||null,ml:parseInt($("fMl").value,10)||null,note:$("fNote").value.trim()};
+    if(editId){ var fe=evById(editId); if(fe){ fe.kind=f.kind; fe.side=f.side; fe.dur=f.dur; fe.ml=f.ml; fe.ts=fromLocal($("fTime").value); fe.note=f.note; save(); } }
+    else addEvent("feed",fromLocal($("fTime").value),f);
+  } else if(editType==="diaper"){
+    if(editId){ var de=evById(editId); if(de){ de.kind=segVal("fKind","k"); de.ts=fromLocal($("fTime").value); de.note=$("fNote").value.trim(); save(); } }
+    else addEvent("diaper",fromLocal($("fTime").value),{kind:segVal("fKind","k"),note:$("fNote").value.trim()});
+  } else {
+    if(editId){ var me=evById(editId); if(me){ me.kind=segVal("fKind","k"); me.ts=fromLocal($("fTime").value); me.note=$("fNote").value.trim(); save(); } }
+    else addEvent("mood",fromLocal($("fTime").value),{kind:segVal("fKind","k"),note:$("fNote").value.trim()});
+  }
+  editId=null; closeSheets(); renderAll();
+  if(zeroNote) toast("Время окончания совпадает с началом — сохранено как < 1 мин");
+  else if(closedDup) toast("Сохранено · прежний незакрытый сон закрыт в "+hhmm(start));
+  else toast(endFixed?"Сохранено · время окончания некорректно — сон «ещё спит»":"Сохранено");
+}
+
+/* ---------- быстрая запись (1 тап) ---------- */
+function openQuick(type){
+  $("qTitle").textContent=EV[type]?EV[type].label:"";
+  var b=$("qBody"), now=Date.now();
+  if(type==="sleep"){
+    b.innerHTML='<div class="qbig">'+
+      '<button id="qNow">🌙 Засыпает сейчас</button>'+
+      '<button id="qPast">🕐 Записать сон за прошлое время…</button></div>';
+    $("qNow").onclick=function(){ closeSheets(); startSleepFlow(); };
+    $("qPast").onclick=function(){ closeSheets(); openEditAdd("sleep"); };
+  } else if(type==="feed"){
+    var lastSide=null; try{ lastSide=localStorage.getItem("zdy-side"); }catch(e){}
+    b.innerHTML='<div class="qbig">'+
+      '<button data-side="L">🍼 Грудное · левая'+(lastSide==="L"?' <span class="lastlbl">прошлая</span>':'')+'</button>'+
+      '<button data-side="R">🍼 Грудное · правая'+(lastSide==="R"?' <span class="lastlbl">прошлая</span>':'')+'</button></div>'+
+      '<div class="subrow">или смесь</div>'+
+      '<div class="row"><input type="number" id="qMl" placeholder="мл" step="5" inputmode="numeric" min="0" max="500"><button class="btn primary" id="qFormula">Записать</button></div>';
+    Array.prototype.forEach.call(b.querySelectorAll("[data-side]"),function(x){
+      x.onclick=function(){
+        try{ localStorage.setItem("zdy-side",x.dataset.side); }catch(e){}
+        addEvent("feed",now,{kind:"bf",side:x.dataset.side});
+        closeSheets(); renderAll(); toast("Кормление записано");
+      };
+    });
+    $("qFormula").onclick=function(){
+      addEvent("feed",now,{kind:"formula",ml:parseInt($("qMl").value,10)||null});
+      closeSheets(); renderAll(); toast("Кормление записано");
+    };
+  } else if(type==="diaper"){
+    b.innerHTML='<div class="qbig">'+
+      '<button data-k="wet">🧷 Мокрый</button>'+
+      '<button data-k="dirty">🧷 Грязный</button>'+
+      '<button data-k="both">🧷 Мокрый + грязный</button></div>';
+    Array.prototype.forEach.call(b.querySelectorAll("[data-k]"),function(x){
+      x.onclick=function(){
+        addEvent("diaper",now,{kind:x.dataset.k});
+        closeSheets(); renderAll(); toast("Записано");
+      };
+    });
+  } else {
+    b.innerHTML='<div class="moods" id="qMoods">'+
+      MOOD_LIST.map(function(m){ return '<button type="button" data-k="'+m[0]+'">'+MOOD_EMOJI[m[0]]+'<i>'+m[1]+'</i></button>'; }).join("")+'</div>';
+    Array.prototype.forEach.call(b.querySelectorAll("[data-k]"),function(x){
+      x.onclick=function(){
+        addEvent("mood",now,{kind:x.dataset.k});
+        closeSheets(); renderAll(); toast("Настроение записано");
+      };
+    });
+  }
+  openSheet("quickSheet");
+}
+
+/* ---------- звуки ---------- */
+function renderSoundGrid(){
+  var html=SOUNDS.map(function(s){
+    return '<button class="st" data-snd="'+s.key+'">'+(ICONS[s.key]||"")+'<span>'+SND_NAMES[s.key]+'</span></button>';
+  }).join("");
+  $("soundGrid").innerHTML=html;
+  Array.prototype.forEach.call($("soundGrid").querySelectorAll("button"),function(b){
+    b.onclick=function(){ pickSound(b.dataset.snd); };
+  });
+}
+function pickSound(key){
+  var as=activeSleep();
+  if(!as){ toast("Сначала «Малыш засыпает»"); return; }
+  play(key);
+  as.sound=key; save();
+  closeSheets(); renderAll();
+  toast("Спим под «"+(SND_NAMES[key]||key)+"»");
+}
+function startSleepFlow(){
+  if(activeSleep()){ openEdit(activeSleep().id); toast("Малыш уже спит — открыт дневник сна"); return; }
+  addEvent("sleep",Date.now(),{end:null,sound:null,note:""});
+  renderAll();
+  openSheet("soundSheet");
+}
+
+
+/* ---------- профиль: дети ---------- */
+function renderKidsRow(){
+  var wrap=$("kidsRow");
+  if(D.kids.length<2){ wrap.innerHTML=""; wrap.classList.add("hidden"); $("delKid").classList.add("hidden"); return; }
+  wrap.classList.remove("hidden");
+  wrap.innerHTML=D.kids.map(function(k){
+    var av=k.photo?'<img alt="" src="'+k.photo+'">':"🧸";
+    return '<div class="kidrow'+(k.id===D.activeId?" on":"")+'" data-kid="'+k.id+'"><span class="kav">'+av+'</span><span class="kn">'+esc(k.name||"Без имени")+'</span><span class="ka">'+esc(ageStr(k))+'</span></div>';
+  }).join("");
+  Array.prototype.forEach.call(wrap.querySelectorAll(".kidrow"),function(r){
+    r.onclick=function(){
+      D.activeId=r.dataset.kid; save();
+      var k=cur();
+      $("inName").value=k?k.name||"":"";
+      $("inBirth").value=k?k.birth||"":"";
+      renderKidsRow(); renderAll();
+    };
+  });
+  $("delKid").classList.remove("hidden");
+}
+function openProfile(){
+  var k=cur();
+  $("inName").value=k?k.name||"":"";
+  $("inBirth").value=k?k.birth||"":"";
+  renderKidsRow();
+  $("storageHint").textContent="Занято хранилища: "+storageInfo()+" (лимит браузера ~5 МБ)";
+  openSheet("profileSheet");
+}
+$("profileSave").onclick=function(){
+  var k=cur(); if(!k) return;
+  k.name=$("inName").value.trim();
+  k.birth=$("inBirth").value;
+  save(); closeSheets(); renderAll(); toast("Сохранено");
+};
+$("profileSkip").onclick=closeSheets;
+$("addKid").onclick=function(){
+  var k={id:"k"+Date.now().toString(36),name:"",birth:"",photo:null};
+  D.kids.push(k); D.activeId=k.id; save();
+  $("inName").value=""; $("inBirth").value="";
+  renderKidsRow(); renderAll(); toast("Добавлен новый профиль");
+};
+$("delKid").onclick=function(){
+  if(D.kids.length<2) return;
+  if(!window.confirm("Удалить дневник этого ребёнка? Записи будут потеряны — сначала сделайте резервную копию.")) return;
+  var dead=D.activeId;
+  D.kids=D.kids.filter(function(k){ return k.id!==dead; });
+  D.events=D.events.filter(function(e){ return e.kid!==dead; });
+  D.activeId=D.kids.length?D.kids[0].id:null;
+  save(); closeSheets(); renderAll(); toast("Удалено");
+};
+$("photoBtn").onclick=function(){ $("inPhoto").click(); };
+$("photoDel").onclick=function(){
+  var k=cur(); if(!k) return;
+  k.photo=null; save(); openProfile(); renderAll(); toast("Фото убрано");
+};
+$("inPhoto").onchange=function(){
+  var f=this.files&&this.files[0]; if(!f) return;
+  var k=cur();
+  var fr=new FileReader();
+  fr.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var c=document.createElement("canvas"); c.width=256; c.height=256;
+      var x=c.getContext("2d");
+      var side=Math.min(img.width,img.height);
+      x.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,256,256);
+      k.photo=c.toDataURL("image/jpeg",0.8);
+      save(); openProfile(); renderAll(); toast("Фото сохранено");
+    };
+    img.src=fr.result;
+  };
+  fr.readAsDataURL(f);
+};
+
+/* ---------- табы ---------- */
+function openTab(t){
+  ["today","feed","history"].forEach(function(k){
+    $("tab-"+k).classList.toggle("hidden",k!==t);
+    document.querySelector('.tabsbar button[data-tab="'+k+'"]').classList.toggle("on",k===t);
+  });
+  if(t==="feed") renderFeed();
+  if(t==="history") renderHistory();
+}
+Array.prototype.forEach.call(document.querySelectorAll(".tabsbar button"),function(b){
+  b.onclick=function(){ openTab(b.dataset.tab); };
+});
+
+/* ---------- тап по событию -> карточка ---------- */
+document.addEventListener("click",function(e){
+  var ev=e.target.closest?e.target.closest(".ev[data-id]"):null;
+  if(ev){ openEdit(ev.dataset.id); }
+});
+
+/* ---------- экспорт/импорт ---------- */
+function exportData(){
+  var obj=JSON.parse(JSON.stringify(D));
+  obj.exported=new Date().toISOString();
+  var blob=new Blob([JSON.stringify(obj,null,1)],{type:"application/json"});
+  var a=document.createElement("a");
+  var url=URL.createObjectURL(blob);
+  a.href=url;
+  a.download="zasypai-diary-"+ymd(Date.now())+".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} },2000);
+  try{ localStorage.setItem("zdy-lastexport",String(Date.now())); }catch(e){}
+  toast("Файл сохранён");
+}
+function exportCSV(){
+  var rows=[["Дата","Время","Тип","Подробности","Комментарий"]];
+  sorted().forEach(function(e){
+    var def=EV[evCat(e.t)]||{label:e.t,line:function(){ return ""; }};
+    rows.push([ymd(e.ts),hhmm(e.ts),def.label,def.line(e),e.note||""]);
+  });
+  var csv="\uFEFF"+rows.map(function(r){
+    return r.map(function(c){ c=String(c); return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c; }).join(";");
+  }).join("\r\n");
+  var blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  var a=document.createElement("a");
+  var url=URL.createObjectURL(blob);
+  a.href=url; a.download="zasypai-diary-"+ymd(Date.now())+".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} },2000);
+  toast("CSV сохранён");
+}
+function validateImport(raw){
+  var d;
+  try{ d=JSON.parse(raw); }catch(e){ return {ok:false,reason:"Файл не является корректным JSON"}; }
+  if(!d||typeof d!=="object"||Array.isArray(d)) return {ok:false,reason:"Структура файла не распознана"};
+  var m=migrate(d);
+  if(!m) return {ok:false,reason:"В файле нет профилей детей"};
+  if(m.kids.length>12) return {ok:false,reason:"Слишком много профилей детей"};
+  if(m.events.length>100000) return {ok:false,reason:"Слишком много записей"};
+  var size=0;
+  try{ size=JSON.stringify(m).length; }catch(e){}
+  if(size>4194304) return {ok:false,reason:"Файл слишком тяжёлый для хранилища ("+(size/1048576).toFixed(1)+" МБ из ~5) — удалите фото из архива и попробуйте снова"};
+  var kidsN=m.kids.length, evN=m.events.length;
+  var opensPer={};
+  m.events.forEach(function(ev){ if(ev.t==="sleep"&&!ev.end) opensPer[ev.kid]=(opensPer[ev.kid]||0)+1; });
+  var dupKids=0, dupOpens=0;
+  for(var kk in opensPer){ if(opensPer[kk]>1){ dupKids++; dupOpens+=opensPer[kk]-1; } }
+  var name=(d.kids&&d.kids[0]&&d.kids[0].name)?(" («"+d.kids[0].name+"»)"):"";
+  var heavy=size>2936013;
+  return {ok:true,data:m,summary:"В файле: детей "+kidsN+", записей "+evN+name+(heavy?" · ОСТОРОЖНО: файл займёт почти весь лимит хранилища":"")+(dupOpens?" · ВНИМАНИЕ: у "+dupKids+" детей больше одного незакрытого сна — лишние закроются при импорте":"")};
+}
+function importData(m){
+  D=m;
+  var byKid={};
+  D.events.forEach(function(ev){ if(ev.t==="sleep"&&!ev.end){ (byKid[ev.kid]=byKid[ev.kid]||[]).push(ev); } });
+  for(var k2 in byKid){ var os=byKid[k2].sort(function(a,b){ return b.ts-a.ts; }); var kp=os[0]; for(var j=1;j<os.length;j++){ var o=os[j]; o.end=kp.ts>o.ts?kp.ts:o.ts; } }
+  save(); renderAll();
+  try{ localStorage.setItem("zdy-lastexport",String(Date.now())); }catch(e){}
+  toast("Данные восстановлены");
+}
+function remindBackup(){
+  try{
+    if(!D.events.length||D.events.length<10) return;
+    var last=parseInt(localStorage.getItem("zdy-lastexport"),10)||0;
+    var now=Date.now();
+    if(now-last<21*86400000) return;
+    var day=new Date().toDateString();
+    if(localStorage.getItem("zdy-bkprompt")===day) return;
+    localStorage.setItem("zdy-bkprompt",day);
+    toast("Уже "+Math.round((now-last)/86400000)+" дней без резервной копии — скачайте её в футере");
+  }catch(e){}
+}
+
+/* ---------- тост ---------- */
+var toastT=null;
+function toast(msg){
+  var t=$("toast");
+  t.textContent=msg; t.classList.add("on");
+  if(toastT) clearTimeout(toastT);
+  toastT=setTimeout(function(){ t.classList.remove("on"); },2600);
+}
+
+/* ---------- сводка и общий рендер ---------- */
+function renderAll(){
+  renderToday();
+  if(!$("tab-feed").classList.contains("hidden")) renderFeed();
+  if(!$("tab-history").classList.contains("hidden")) renderHistory();
+}
+
+/* ---------- старт ---------- */
+(function start(){
+  if(!cur()){ openProfile(); }
+  else {
+    renderToday();
+    if(!cur().name&&!localStorage.getItem("zdy-seen")) openProfile();
+  }
+  localStorage.setItem("zdy-seen","1");
+  remindBackup();
+  renderSoundGrid();
+  var tm=setInterval(function(){ try{ tickActive(); }catch(e){ window.__tickErr=String(e); } window.__ticks=(window.__ticks||0)+1; },1000);
+
+  $("sleepNowBtn").onclick=startSleepFlow;
+  Array.prototype.forEach.call(document.querySelectorAll(".qa button"),function(b){
+    b.onclick=function(){ openQuick(b.dataset.qa); };
+  });
+  $("qClose").onclick=closeSheets;
+  $("soundClose").onclick=closeSheets;
+  try{ var sv=parseInt(localStorage.getItem("zdy-vol"),10); if(sv>=0&&sv<=100) P.volume=sv; }catch(e){}
+  $("sndVol").value=P.volume;
+  $("sndVolLbl").textContent=P.volume+"%";
+  $("sndVol").oninput=function(){
+    P.volume=parseInt($("sndVol").value,10)||0;
+    $("sndVolLbl").textContent=P.volume+"%";
+    if(P.ctx&&P.master){ try{ P.master.gain.value=P.volume/100; }catch(e){} }
+    try{ localStorage.setItem("zdy-vol",String(P.volume)); }catch(e){}
+  };
+  Array.prototype.forEach.call($("sndTimer").querySelectorAll("button"),function(b){
+    b.onclick=function(){
+      Array.prototype.forEach.call($("sndTimer").querySelectorAll("button"),function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      P.autoMin=parseInt(b.dataset.min,10)||0;
+      if(P.autoMin){ armAuto(); toast("Звук выключится через "+P.autoMin+" мин"); }
+      else { if(P.autoT){ clearTimeout(P.autoT); P.autoT=null; } toast("Таймер снят"); }
+    };
+  });
+  $("scrim").onclick=closeSheets;
+  $("profileBtn").onclick=openProfile;
+  $("editSave").onclick=saveEdit;
+  $("editDelete").onclick=function(){
+    if(editId&&window.confirm("Удалить эту запись?")){
+      delEvent(editId);
+      editId=null; closeSheets(); renderAll(); toast("Удалено");
+    }
+  };
+  $("dPrev").onclick=function(){ histDay-=86400000; renderHistory(); };
+  $("dNext").onclick=function(){ if(dayStart(histDay)<dayStart(Date.now())){ histDay+=86400000; renderHistory(); } };
+  $("stat7").onclick=function(){ statRange=7; renderStats(); };
+  $("stat30").onclick=function(){ statRange=30; renderStats(); };
+  $("exportBtn").onclick=exportData;
+  $("csvBtn").onclick=exportCSV;
+  $("importBtn").onclick=function(){ $("importFile").click(); };
+  $("importFile").onchange=function(){
+    var f=this.files&&this.files[0]; if(!f) return;
+    var fr=new FileReader();
+    fr.onload=function(){
+      var v=validateImport(fr.result);
+      if(!v.ok){ toast("Файл отклонён: "+v.reason); return; }
+      if(window.confirm(v.summary+". Заменить текущие данные? Текущих записей: "+D.events.length+". Сначала скачайте резервную копию — действие необратимо.")){
+        importData(v.data);
+      }
+    };
+    fr.readAsText(f);
+    this.value="";
+  };
+})();
+
+</script>
+</body>
+</html>
