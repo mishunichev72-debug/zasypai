@@ -1,11 +1,11 @@
 /* Service Worker «Засыпай» — настоящий офлайн.
    Кладите этот файл рядом с index.html на хостинге. */
-const CACHE = "zasypai-v15";
+const CACHE = "zasypai-v18";
 
 self.addEventListener("install", function(e){
   e.waitUntil(
     caches.open(CACHE).then(function(c){
-      return c.addAll(["./", "./index.html", "./dnevnik.html"]);
+      return c.addAll(["./", "./index.html", "./dnevnik.html", "./statyi.html", "./skolko-dolzhen-spat-rebenok.html"]);
     })
   );
 });
