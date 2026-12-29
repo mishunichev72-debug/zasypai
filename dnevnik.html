@@ -284,6 +284,19 @@ textarea{width:100%;background:var(--card);border:1px solid var(--line);color:va
 <audio id="silence" loop preload="auto" style="display:none"></audio>
 <div class="toast" id="toast"></div>
 <script>
+/* Хранилище с запасным вариантом: если localStorage недоступен
+   (файл://, строгие настройки приватности) — работаем в памяти. */
+var LS=(function(){
+  try{ var t="__zdy"; LS.setItem(t,t); LS.removeItem(t); return localStorage; }
+  catch(e){
+    var m={};
+    return { getItem:function(k){ return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null; },
+             setItem:function(k,v){ m[k]=String(v); },
+             removeItem:function(k){ delete m[k]; },
+             key:function(i){ return Object.keys(m)[i]||null; },
+             get length(){ return Object.keys(m).length; } };
+  }
+})();
 var ICONS = {
   pink:  '<path d="M3 12c1.8-3.6 3.6-3.6 5.4 0s3.6 3.6 5.4 0 3.6-3.6 5.4 0"/><path d="M3 16.5c1.8-3.6 3.6-3.6 5.4 0s3.6 3.6 5.4 0 3.6-3.6 5.4 0" opacity=".38"/>',
   white: '<circle cx="5" cy="7" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="19" cy="8" r="1"/><circle cx="7.5" cy="14" r="1"/><circle cx="14.5" cy="12.5" r="1"/><circle cx="20" cy="16.5" r="1"/><circle cx="9.5" cy="19" r="1"/><circle cx="16" cy="19" r="1"/><circle cx="12.5" cy="16" r="1"/>',
@@ -708,7 +721,7 @@ function migrate(d){
 function fresh(){ return {v:3,kids:[{id:"k1",name:"",birth:"",photo:null}],activeId:"k1",events:[]}; }
 function load(){
   try{
-    var raw=localStorage.getItem("zdy-data");
+    var raw=LS.getItem("zdy-data");
     if(raw){ var m=migrate(JSON.parse(raw)); if(m) return m; }
   }catch(e){}
   return fresh();
@@ -719,28 +732,28 @@ function checkQuota(){
   if(quotaWarned) return;
   try{
     var u=0,i,k;
-    for(i=0;i<localStorage.length;i++){
-      k=localStorage.key(i);
-      if(k&&k.indexOf("zdy-")===0) u+=(localStorage.getItem(k)||"").length;
+    for(i=0;i<LS.length;i++){
+      k=LS.key(i);
+      if(k&&k.indexOf("zdy-")===0) u+=(LS.getItem(k)||"").length;
     }
     var pct=u/(5*1024*1024)*100;
     if(pct>80){ quotaWarned=true; toast("Хранилище заполнено на "+Math.round(pct)+"% — скачайте резервную копию"); }
   }catch(e){}
 }
 function save(){
-  try{ localStorage.setItem("zdy-data",JSON.stringify(D)); checkQuota(); }
+  try{ LS.setItem("zdy-data",JSON.stringify(D)); checkQuota(); }
   catch(e){
     try{
       var stripped=JSON.parse(JSON.stringify(D));
       stripped.kids.forEach(function(k){ k.photo=null; });
-      localStorage.setItem("zdy-data",JSON.stringify(stripped));
+      LS.setItem("zdy-data",JSON.stringify(stripped));
       toast("Хранилище переполнено: фото убраны, записи сохранены");
     }catch(e2){ toast("Не удалось сохранить — хранилище переполнено"); }
   }
 }
 function storageInfo(){
   try{
-    var s=localStorage.getItem("zdy-data")||"";
+    var s=LS.getItem("zdy-data")||"";
     var b=new Blob([s]).size;
     var pct=Math.min(100,Math.round(b/(5*1024*1024)*100));
     var base=b<1024?b+" Б":(b<1048576?(b/1024).toFixed(1)+" КБ":(b/1048576).toFixed(2)+" МБ");
@@ -1245,7 +1258,7 @@ function openQuick(type){
     $("qNow").onclick=function(){ closeSheets(); startSleepFlow(); };
     $("qPast").onclick=function(){ closeSheets(); openEditAdd("sleep"); };
   } else if(type==="feed"){
-    var lastSide=null; try{ lastSide=localStorage.getItem("zdy-side"); }catch(e){}
+    var lastSide=null; try{ lastSide=LS.getItem("zdy-side"); }catch(e){}
     b.innerHTML='<div class="qbig">'+
       '<button data-side="L">🍼 Грудное · левая'+(lastSide==="L"?' <span class="lastlbl">прошлая</span>':'')+'</button>'+
       '<button data-side="R">🍼 Грудное · правая'+(lastSide==="R"?' <span class="lastlbl">прошлая</span>':'')+'</button></div>'+
@@ -1253,7 +1266,7 @@ function openQuick(type){
       '<div class="row"><input type="number" id="qMl" placeholder="мл" step="5" inputmode="numeric" min="0" max="500"><button class="btn primary" id="qFormula">Записать</button></div>';
     Array.prototype.forEach.call(b.querySelectorAll("[data-side]"),function(x){
       x.onclick=function(){
-        try{ localStorage.setItem("zdy-side",x.dataset.side); }catch(e){}
+        try{ LS.setItem("zdy-side",x.dataset.side); }catch(e){}
         addEvent("feed",now,{kind:"bf",side:x.dataset.side});
         closeSheets(); renderAll(); toast("Кормление записано");
       };
@@ -1416,7 +1429,7 @@ function exportData(){
   a.download="zasypai-diary-"+ymd(Date.now())+".json";
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} },2000);
-  try{ localStorage.setItem("zdy-lastexport",String(Date.now())); }catch(e){}
+  try{ LS.setItem("zdy-lastexport",String(Date.now())); }catch(e){}
   toast("Файл сохранён");
 }
 function exportCSV(){
@@ -1462,18 +1475,18 @@ function importData(m){
   D.events.forEach(function(ev){ if(ev.t==="sleep"&&!ev.end){ (byKid[ev.kid]=byKid[ev.kid]||[]).push(ev); } });
   for(var k2 in byKid){ var os=byKid[k2].sort(function(a,b){ return b.ts-a.ts; }); var kp=os[0]; for(var j=1;j<os.length;j++){ var o=os[j]; o.end=kp.ts>o.ts?kp.ts:o.ts; } }
   save(); renderAll();
-  try{ localStorage.setItem("zdy-lastexport",String(Date.now())); }catch(e){}
+  try{ LS.setItem("zdy-lastexport",String(Date.now())); }catch(e){}
   toast("Данные восстановлены");
 }
 function remindBackup(){
   try{
     if(!D.events.length||D.events.length<10) return;
-    var last=parseInt(localStorage.getItem("zdy-lastexport"),10)||0;
+    var last=parseInt(LS.getItem("zdy-lastexport"),10)||0;
     var now=Date.now();
     if(now-last<21*86400000) return;
     var day=new Date().toDateString();
-    if(localStorage.getItem("zdy-bkprompt")===day) return;
-    localStorage.setItem("zdy-bkprompt",day);
+    if(LS.getItem("zdy-bkprompt")===day) return;
+    LS.setItem("zdy-bkprompt",day);
     toast("Уже "+Math.round((now-last)/86400000)+" дней без резервной копии — скачайте её в футере");
   }catch(e){}
 }
@@ -1499,9 +1512,9 @@ function renderAll(){
   if(!cur()){ openProfile(); }
   else {
     renderToday();
-    if(!cur().name&&!localStorage.getItem("zdy-seen")) openProfile();
+    if(!cur().name&&!LS.getItem("zdy-seen")) openProfile();
   }
-  localStorage.setItem("zdy-seen","1");
+  LS.setItem("zdy-seen","1");
   remindBackup();
   renderSoundGrid();
   var tm=setInterval(function(){ try{ tickActive(); }catch(e){ window.__tickErr=String(e); } window.__ticks=(window.__ticks||0)+1; },1000);
@@ -1512,14 +1525,14 @@ function renderAll(){
   });
   $("qClose").onclick=closeSheets;
   $("soundClose").onclick=closeSheets;
-  try{ var sv=parseInt(localStorage.getItem("zdy-vol"),10); if(sv>=0&&sv<=100) P.volume=sv; }catch(e){}
+  try{ var sv=parseInt(LS.getItem("zdy-vol"),10); if(sv>=0&&sv<=100) P.volume=sv; }catch(e){}
   $("sndVol").value=P.volume;
   $("sndVolLbl").textContent=P.volume+"%";
   $("sndVol").oninput=function(){
     P.volume=parseInt($("sndVol").value,10)||0;
     $("sndVolLbl").textContent=P.volume+"%";
     if(P.ctx&&P.master){ try{ P.master.gain.value=P.volume/100; }catch(e){} }
-    try{ localStorage.setItem("zdy-vol",String(P.volume)); }catch(e){}
+    try{ LS.setItem("zdy-vol",String(P.volume)); }catch(e){}
   };
   Array.prototype.forEach.call($("sndTimer").querySelectorAll("button"),function(b){
     b.onclick=function(){
