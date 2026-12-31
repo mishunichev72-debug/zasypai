@@ -16,10 +16,15 @@
   .wrap{max-width:680px;margin:0 auto}
   a{color:var(--moon)}
   header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:12px 16px;background:rgba(10,15,31,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  header .back{color:var(--muted);text-decoration:none;font-size:13.5px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;white-space:nowrap}
+  header .back{color:var(--muted);text-decoration:none;font-size:13.5px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;white-space:nowrap;flex-shrink:0}
   header .back.on{color:var(--text);border-color:rgba(157,180,255,.35);background:rgba(157,180,255,.14)}
-  header h1{font-size:16px;font-weight:650;letter-spacing:.2px}
+  header h1{font-size:15px;font-weight:650;letter-spacing:.2px;flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   header .sp{flex:1}
+  @media (max-width:400px){
+    header{gap:6px;padding:12px 12px}
+    header .back{padding:6px 7px;font-size:13px}
+    header h1{font-size:14.5px}
+  }
   h2{font-size:24px;line-height:1.25;margin:18px 0 8px}
   .lead{color:var(--muted);font-size:15px;margin-bottom:20px}
   .addcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 10px;margin-bottom:16px}
