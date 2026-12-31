@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Поддержать проект — Засыпай</title>
+  <meta name="description" content="Засыпай — бесплатный сайт без рекламы и трекеров: дневник хранится только в вашем телефоне. Если он помог вам выспаться — можно поддержать разработку.">
+  <link rel="canonical" href="https://zasypai.ru/support.html">
+  <meta name="robots" content="all">
+  <meta name="theme-color" content="#0f1219">
+  <meta property="og:title" content="Поддержать проект — Засыпай">
+  <meta property="og:description" content="Засыпай — бесплатный сайт без рекламы и трекеров. Если он помог вам выспаться — можно поддержать разработку.">
+  <meta property="og:url" content="https://zasypai.ru/support.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <style>
+  :root{--bg:#0a0f1f;--card:#141b31;--card2:#18213c;--line:rgba(157,180,255,.12);
+  --text:#eef1f9;--muted:#a7b0c7;--moon:#9db4ff;--amber:#f0b98d;--r:18px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased;padding:20px 16px 40px}
+  .wrap{max-width:680px;margin:0 auto}
+  a{color:var(--moon)}
+  .top{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text);font-weight:700;font-size:17px}
+  .back{color:var(--muted);text-decoration:none;font-size:14px;border-bottom:1px dotted rgba(157,180,255,.35)}
+  h1{font-size:24px;line-height:1.25;margin-bottom:10px}
+  .lead{color:var(--muted);font-size:15px;margin-bottom:26px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:14px}
+  .card h2{font-size:17px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14px}
+  .way{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .way .tl{font-size:15px;font-weight:600;color:var(--text)}
+  .way .ds{color:var(--muted);font-size:13.5px;margin-top:2px}
+  .btn{display:inline-block;background:rgba(157,180,255,.14);color:var(--text);text-decoration:none;padding:10px 18px;border-radius:12px;font-size:14px;font-weight:600;border:0;cursor:pointer;font-family:inherit}
+  .btn:hover{background:rgba(157,180,255,.22)}
+  .num{font-size:16px;letter-spacing:.04em;color:var(--text);font-variant-numeric:tabular-nums}
+  .empty{color:var(--muted);font-size:14.5px}
+  .hintline{color:#8b95ad;font-size:12.5px;margin-top:10px}
+  .cta{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:24px 0}
+  .cta h2{font-size:17px;margin-bottom:6px}
+  .cta p{color:var(--muted);font-size:14px;margin-bottom:12px}
+  .ways-list{margin:12px 0 0;padding:0;list-style:none}
+  .ways-list li{color:#d8deed;font-size:15px;margin:10px 0;padding-left:2px}
+  .ways-list .wsub{display:block;color:var(--muted);font-size:13.5px}
+  footer{margin-top:34px;text-align:center;color:#8b95ad;font-size:13px;display:flex;flex-direction:column;gap:8px;align-items:center}
+  footer .facts{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+  .fact{color:var(--muted);font-size:13px;text-decoration:none;border-bottom:1px dotted rgba(157,180,255,.35)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);background:#1d2640;color:var(--text);padding:11px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90vw;text-align:center;z-index:50}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Поддержать проект — Засыпай","url":"https://zasypai.ru/support.html","description":"Способы поддержать проект Засыпай: бесплатный сайт звуков для сна малыша без рекламы и трекеров.","inLanguage":"ru-RU"}</script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html">🌙 Засыпай</a>
+      <a class="back" href="index.html">На главную</a>
+    </div>
+
+    <h1>Поддержать проект</h1>
+    <p class="lead">Засыпай живёт без рекламы и трекеров: звуки работают офлайн, а дневник хранится только в вашем телефоне. Если сайт помог вам выспаться — можно поддержать его деньгами. Это ни к чему не обязывает.</p>
+
+    <div id="payWays"></div>
+    <p class="empty" id="payEmpty">Платёжные способы сейчас подключаются. Пока проект проще всего поддержать хорошим словом — об этом ниже.</p>
+
+    <div class="cta">
+      <h2>Рассказать о проекте — уже большая помощь</h2>
+      <p>Отправьте ссылку тем, кому она пригодится: в чат для родителей, друзьям или родственникам.</p>
+      <div class="btns" style="display:flex;flex-wrap:wrap;gap:10px">
+        <button type="button" class="btn" id="shareBtn">📤 Поделиться ссылкой</button>
+        <button type="button" class="btn" id="copyBtn">📋 Скопировать текст</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Куда идут деньги</h2>
+      <p>Домен и техобслуживание — основные расходы проекта. Всё, что сверх этого, уходит на новые статьи и звуки. Сайт останется бесплатным и без рекламы.</p>
+    </div>
+
+    <footer>
+      <div class="facts">
+        <a class="fact" href="index.html">Звуки для сна</a>
+        <a class="fact" href="dnevnik.html">Дневник сна</a>
+        <a class="fact" href="statyi.html">Статьи</a>
+        <a class="fact" href="https://lut72.ru/legal.html">Правовая информация</a>
+      </div>
+      <span>&#169; 2026 &#183; Мишуничев И.Н., самозанятый (НПД)</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+  var SHARE_TEXT="Засыпай — звуки для сна малыша: белый шум, ш-ш-ш, фен, дождь, мурчание кота, сердцебиение. Без рекламы, открывается сразу. https://zasypai.ru";
+  var SHARE_URL="https://zasypai.ru";
+  /* Способы поддержки: заполните значения — карточки появятся на странице сами */
+  var SUPPORT={
+    yumoney:{title:"ЮMoney",desc:"Быстрый перевод картой или из приложения",url:"https://yoomoney.ru/to/4100119722806023/0"},
+    sbp:{title:"Перевод по СБП",desc:"Без комиссии, в приложении вашего банка",phone:"",name:"Игорь Мишуничев"},
+    boosty:{title:"Boosty",desc:"Регулярная поддержка проекта",url:""}
+  };
+  var toastEl=document.getElementById("toast");
+  function showToast(m){ toastEl.textContent=m; toastEl.classList.add("on"); clearTimeout(showToast.t); showToast.t=setTimeout(function(){ toastEl.classList.remove("on"); },2600); }
+  function legacyCopy(txt,done){
+    var ta=document.createElement("textarea");
+    ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ showToast("Не удалось скопировать — выделите текст вручную"); }
+    document.body.removeChild(ta);
+  }
+  function copyTxt(txt,msg){
+    var done=function(){ showToast(msg); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){ legacyCopy(txt,done); }); }
+    else legacyCopy(txt,done);
+  }
+  (function(){
+    var html="", any=false;
+    if(SUPPORT.yumoney.url){
+      any=true;
+      html+='<div class="card"><div class="way"><div><div class="tl">💛 '+SUPPORT.yumoney.title+'</div><div class="ds">'+SUPPORT.yumoney.desc+'</div></div>'+
+        '<a class="btn" href="'+SUPPORT.yumoney.url+'" target="_blank" rel="noopener">Перевести</a></div></div>';
+    }
+    if(SUPPORT.sbp.phone){
+      any=true;
+      html+='<div class="card"><div class="way"><div><div class="tl">📱 '+SUPPORT.sbp.title+'</div><div class="ds">'+SUPPORT.sbp.desc+' · получатель: '+SUPPORT.sbp.name+'</div></div>'+
+        '<button type="button" class="btn" id="sbpCopy">Скопировать номер</button></div><div class="num" id="sbpNum">'+SUPPORT.sbp.phone+'</div></div>';
+    }
+    if(SUPPORT.boosty.url){
+      any=true;
+      html+='<div class="card"><div class="way"><div><div class="tl">🚀 '+SUPPORT.boosty.title+'</div><div class="ds">'+SUPPORT.boosty.desc+'</div></div>'+
+        '<a class="btn" href="'+SUPPORT.boosty.url+'" target="_blank" rel="noopener">Стать supporter</a></div></div>';
+    }
+    if(any){
+      document.getElementById("payWays").innerHTML=html;
+      document.getElementById("payEmpty").style.display="none";
+      var sc=document.getElementById("sbpCopy");
+      if(sc) sc.onclick=function(){ copyTxt(SUPPORT.sbp.phone.replace(/[^+0-9]/g,""),"Номер скопирован — откройте приложение банка"); };
+    }
+  })();
+  document.getElementById("shareBtn").onclick=function(){
+    if(navigator.share){ navigator.share({title:"Засыпай",text:SHARE_TEXT,url:SHARE_URL}).catch(function(){}); }
+    else copyTxt(SHARE_TEXT,"Скопировано — отправляйте тем, кому пригодится 💛");
+  };
+  document.getElementById("copyBtn").onclick=function(){ copyTxt(SHARE_TEXT,"Скопировано — отправляйте тем, кому пригодится 💛"); };
+  </script>
+</body>
+</html>
