@@ -1,6 +1,6 @@
 /* Service Worker «Засыпай» — настоящий офлайн.
    Кладите этот файл рядом с index.html на хостинге. */
-const CACHE = "zasypai-v37";
+const CACHE = "zasypai-v38";
 
 self.addEventListener("install", function(e){
   e.waitUntil(
