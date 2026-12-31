@@ -46,7 +46,7 @@ header{display:flex;align-items:center;gap:8px;padding:16px 2px 6px}
 .tabs{display:flex;gap:8px;margin:10px 0 16px;background:rgba(20,27,49,.6);padding:7px;border-radius:16px;border:1px solid var(--line)}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 6px;border-radius:10px;
   color:var(--muted);font-size:12.5px;line-height:1.25;font-weight:550;transition:.18s}
-.tab>span{max-width:100%;text-align:center}
+.tab>span{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .tab.on{background:linear-gradient(180deg,rgba(157,180,255,.11),rgba(157,180,255,.05));color:var(--text);
   box-shadow:inset 0 0 0 1px rgba(157,180,255,.14)}
 .tab.mama.on{background:linear-gradient(180deg,rgba(240,185,141,.12),rgba(240,185,141,.06));
@@ -134,7 +134,7 @@ footer a:hover{color:var(--text)}
 .bm-phrase.fade{opacity:0}
 .bm-dots{min-height:13px;margin-top:4px;margin-bottom:10px}
 .bm-modes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:100%;padding:2px}
-@media (max-width:380px){ .bm-modes button{font-size:12px;padding:7px 11px} }
+@media (max-width:380px){ .bm-modes button{font-size:12px;padding:7px 11px} .tab>span{font-size:11.5px} .tab{padding:9px 2px} }
 .bm-modes button{flex:none;padding:8px 14px;border-radius:999px;font-size:13px;color:var(--muted);
   background:rgba(240,185,141,.07);border:1px solid rgba(240,185,141,.18);white-space:nowrap;transition:.15s}
 .bm-modes button.sel{color:#ffe9d8;background:var(--amberSoft);border-color:rgba(240,185,141,.5)}
@@ -146,7 +146,7 @@ footer a:hover{color:var(--text)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .brand-t{margin:0;font-size:15px;font-weight:650;letter-spacing:.2px}
-@media (max-width:359px){.brand-t{font-size:14px}}
+@media (max-width:359px){.brand-t{font-size:14px} .tab>span{font-size:11px}}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .safe{color:var(--muted);font-size:12.5px;line-height:1.55;text-align:center;margin:18px 0 4px}
 .facts{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
