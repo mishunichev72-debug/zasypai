@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Голова свободна — блокнот мамы с напоминаниями</title>
+  <meta name="description" content="Умный блокнот для мам: дела на сегодня, мысли на бегу и важные даты. Напоминания в системный календарь и в браузер. Без красных просрочек.">
+  <link rel="canonical" href="https://zasypai.ru/pamyat.html">
+  <meta name="theme-color" content="#0b1020">
+  <style>
+  :root{--bg:#0a0f1f;--card:#141b31;--card2:#18213c;--line:rgba(157,180,255,.12);
+  --text:#eef1f9;--muted:#a7b0c7;--moon:#9db4ff;--amber:#f0b98d;--r:18px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(1200px 600px at 50% -10%,#101832 0%,var(--bg) 60%) fixed;color:var(--text);font-family:-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased;padding:20px 16px 60px}
+  .wrap{max-width:680px;margin:0 auto}
+  a{color:var(--moon)}
+  .top{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text);font-weight:700;font-size:17px}
+  .back{color:var(--muted);text-decoration:none;font-size:14px;border-bottom:1px dotted rgba(157,180,255,.35)}
+  h1{font-size:24px;line-height:1.25;margin-bottom:8px}
+  .lead{color:var(--muted);font-size:15px;margin-bottom:20px}
+  .addcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 10px;margin-bottom:16px}
+  .addrow{display:flex;gap:10px}
+  .addrow input[type=text]{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:12px;
+  color:var(--text);padding:12px 14px;font-size:15px;font-family:inherit;outline:none}
+  .addrow input[type=text]:focus{border-color:rgba(157,180,255,.4)}
+  #addBtn{flex-shrink:0;white-space:nowrap}
+  .btn{display:inline-block;background:rgba(157,180,255,.14);color:var(--text);text-decoration:none;
+  padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;border:0;cursor:pointer;font-family:inherit}
+  .btn:hover{background:rgba(157,180,255,.22)}
+  .btn.amber{background:rgba(240,185,141,.16);opacity:.55;transition:opacity .2s,background .2s}
+  .btn.amber:hover{background:rgba(240,185,141,.26)}
+  #addBtn.ready{opacity:1;background:rgba(240,185,141,.34);box-shadow:inset 0 0 0 1px rgba(240,185,141,.4)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{background:rgba(157,180,255,.1);border:1px solid var(--line);color:var(--text);border-radius:999px;
+  padding:7px 14px;font-size:13.5px;cursor:pointer;font-family:inherit}
+  .chip:hover{background:rgba(157,180,255,.18)}
+  .chip.sel{border-color:var(--amber);color:var(--amber)}
+  .chip.quiet{background:transparent;border-color:rgba(157,180,255,.22);color:var(--muted);font-size:13px;padding:6px 12px}
+  .chip.quiet:hover{color:var(--text);border-color:rgba(157,180,255,.35)}
+  .chips-label{color:#8b95ad;font-size:12px;letter-spacing:.05em;text-transform:uppercase;margin:14px 0 0}
+  .acc{display:flex;align-items:center;gap:8px;background:transparent;border:0;color:var(--muted);
+  padding:12px 2px 2px;font-size:13.5px;cursor:pointer;width:100%;text-align:left;font-family:inherit}
+  .acc:hover{color:var(--text)}
+  .acc .arrow{display:inline-block;transition:transform .2s}
+  .accst{color:var(--amber);font-size:12.5px;font-weight:500;margin-left:auto;padding-left:8px}
+  .editbar{display:none;align-items:center;gap:10px;background:rgba(240,185,141,.12);border:1px solid rgba(240,185,141,.3);
+  border-radius:12px;padding:8px 12px;font-size:13.5px;color:var(--text);margin-top:10px}
+  .editbar.on{display:flex}
+  .item.doneit{opacity:.55}
+  .ibtns.soft{margin-top:6px}
+  .mini.primary{background:rgba(157,180,255,.26);font-weight:700}
+  .mini.primary:hover{background:rgba(157,180,255,.36)}
+  .mini.soft{background:transparent;border:1px solid transparent;color:var(--muted);font-size:12.5px;padding:6px 10px}
+  .mini.soft:hover{color:var(--text)}
+  .baklinks{display:flex;gap:14px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+  .fab{position:fixed;right:16px;bottom:24px;width:48px;height:48px;border-radius:50%;border:0;
+  background:rgba(157,180,255,.2);color:var(--text);font-size:24px;cursor:pointer;z-index:40;display:none;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);font-family:inherit}
+  .fab.on{display:block}
+  .acc.on .arrow{transform:rotate(90deg)}
+  .accbody{display:none}
+  .accbody.on{display:block}
+  .dtwrap{margin-top:10px;display:none}
+  .dtwrap.on{display:block}
+  .dtwrap input[type=datetime-local]{background:var(--card2);border:1px solid var(--line);border-radius:12px;
+  color:var(--text);padding:10px 12px;font-size:14px;font-family:inherit;color-scheme:dark;width:100%}
+  .tabs{display:flex;gap:6px;margin:20px 0 14px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  .tab{flex-shrink:0;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+  padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .tab.on{background:rgba(157,180,255,.14);color:var(--text);border-color:rgba(157,180,255,.35)}
+  .sect{color:var(--amber);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin:20px 0 10px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px}
+  .item.old{opacity:.65}
+  .itop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .itxt{font-size:15.5px}
+  .itime{color:var(--muted);font-size:13px;white-space:nowrap;margin-top:2px;text-align:right}
+  .itime.soon{color:var(--amber)}
+  .ibtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .mini{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:10px;
+  padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+  .mini:hover{color:var(--text);border-color:rgba(157,180,255,.35)}
+  .rep{color:var(--moon);font-size:12px;margin-top:4px}
+  .empty{color:var(--muted);font-size:14.5px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:16px 18px}
+  .soonbar{background:rgba(240,185,141,.12);border:1px solid rgba(240,185,141,.3);border-radius:var(--r);
+  padding:12px 16px;font-size:14.5px;margin-bottom:14px;display:none}
+  .soonbar.on{display:block}
+  .nontone{color:#8b95ad;font-size:13px;text-align:center;margin:16px 0 0;line-height:1.6}
+  .linkbtn{background:none;border:0;color:var(--moon);font-size:13px;cursor:pointer;padding:0;
+  font-family:inherit;border-bottom:1px dotted rgba(157,180,255,.4)}
+  .toast.undo{cursor:pointer;color:var(--amber);border:1px solid rgba(240,185,141,.45);box-shadow:0 4px 18px rgba(0,0,0,.5)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);background:#1d2640;
+  color:var(--text);padding:11px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;max-width:90vw;text-align:center;z-index:50}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  footer{margin-top:40px;text-align:center;color:#8b95ad;font-size:13px;display:flex;flex-direction:column;gap:8px;align-items:center}
+  footer .facts{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+  .fact{color:var(--muted);font-size:13px;text-decoration:none;border-bottom:1px dotted rgba(157,180,255,.35)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html">🌙 Засыпай</a>
+      <a class="back" href="index.html">На главную</a>
+    </div>
+    <h1>Голова свободна</h1>
+    <p class="lead">Умный блокнот: дела на сегодня, мысли на бегу и важные даты. Без красных «просрочено» — забытое спокойно переносится на завтра.</p>
+    <div class="addcard">
+      <div class="editbar" id="editBar"><span id="editBarTxt"></span><button type="button" class="linkbtn" id="editCancel" style="margin-left:auto">Отмена</button></div>
+      <div class="addrow">
+        <input type="text" id="txt" placeholder="Например: спросить врача про сыпь" autocomplete="off" maxlength="200">
+        <button type="button" class="btn amber" id="addBtn">Записать</button>
+      </div>
+      <div class="chips-label">Быстро</div>
+      <div class="chips" id="presets">
+        <button type="button" class="chip" data-p="vitamin" title="Запишет сразу: сегодня в 20:00, напоминание каждый день">💧 Витамин D (+сегодня)</button>
+      </div>
+      <div class="chips" id="presets2" style="margin-top:8px">
+        <button type="button" class="chip quiet" data-p="doctor" title="Добавит пункт в список к следующему приёму">❓ вопрос врачу</button>
+        <button type="button" class="chip quiet" data-p="docdate" title="Откроет выбор даты приёма">📅 приём ко врачу</button>
+      </div>
+      <button type="button" class="acc" id="accBtn" aria-expanded="false"><span class="arrow">▸</span> Время и повтор <span class="accst" id="accStatus"></span></button>
+      <div class="accbody" id="accBody">
+        <div class="chips-label">Когда напомнить</div>
+        <div class="chips" id="times">
+          <button type="button" class="chip" data-time="hour">⏰ Через час</button>
+          <button type="button" class="chip" data-time="evening">🌆 Вечером</button>
+          <button type="button" class="chip" data-time="morning">🌅 Завтра утром</button>
+          <button type="button" class="chip" data-time="date">📅 Выбрать дату</button>
+          <button type="button" class="chip sel" data-time="none">• Без времени</button>
+        </div>
+        <div class="dtwrap" id="dtwrap"><input type="datetime-local" id="dt"></div>
+        <div class="chips-label">Опции</div>
+        <div class="chips">
+          <button type="button" class="chip" id="repChip" title="После «Готово» вернётся завтра в 9:00">⟳ Повторять каждый день</button>
+        </div>
+      </div>
+    </div>
+    <div class="soonbar" id="soonbar"></div>
+    <div class="tabs" id="tabs">
+      <button type="button" class="tab on" data-tab="today" data-base="Сегодня">Сегодня</button>
+      <button type="button" class="tab" data-tab="loose" data-base="Мысли">Мысли</button>
+      <button type="button" class="tab" data-tab="cal" data-base="Даты">Даты</button>
+    </div>
+    <div id="list"></div>
+    <p class="nontone" id="hintLine">Напоминания срабатывают, пока вкладка открыта. Важные даты можно добавить в системный календарь кнопкой «В календарь» — там они зазвонят сами. <button type="button" class="linkbtn" id="notifBtn" style="display:none">🔔 Включить напоминания</button></p>
+    <div class="baklinks">
+      <button type="button" class="linkbtn" id="expBtn" aria-label="Скачать JSON-копию записей">💾 JSON-копия</button>
+      <button type="button" class="linkbtn" id="impBtn" aria-label="Восстановить записи из JSON-копии">Восстановить из копии</button>
+      <input type="file" id="impFile" accept=".json,application/json" style="display:none">
+    </div>
+    <footer>
+      <div class="facts">
+        <a class="fact" href="index.html">Звуки для сна</a>
+        <a class="fact" href="dnevnik.html">Дневник сна</a>
+        <a class="fact" href="statyi.html">Статьи</a>
+        <a class="fact" href="support.html">Поддержать проект</a>
+        <a class="fact" href="https://lut72.ru/legal.html">Правовая информация</a>
+      </div>
+      <span>&#169; 2026 &#183; Мишуничев И.Н., самозанятый (НПД)</span>
+    </footer>
+  </div>
+  <button type="button" class="fab" id="fabBtn" aria-label="К форме новой записи">+</button>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+  /* LS-обёртка с проверкой записи (урок v18: file:// и приватные режимы) */
+  var LS=(function(){try{var s=window.localStorage;var t="__zntest";s.setItem(t,t);s.removeItem(t);return s;}catch(e){return null;}})();
+  var MEM=null;
+  function loadState(){ if(LS){ try{var s=JSON.parse(LS.getItem("zdy-notes")||"null");if(s&&Array.isArray(s.items))return s;return null;}catch(e){return null;} } return MEM; }
+  function saveState(v){ MEM=v; if(LS){ try{LS.setItem("zdy-notes",JSON.stringify(v));}catch(e){} } }
+  if(!loadState()) saveState({items:[]});
+
+  var T={timeSel:"none",prevTimeSel:null,repSel:false,tab:"today",notified:{},editing:null};
+  var DEFAULT_PH="Например: спросить врача про сыпь";
+
+  function $(id){return document.getElementById(id);}
+  function now(){return Date.now();}
+  function dstr(ts){var d=new Date(ts);var h=d.getHours(),m=d.getMinutes();return (h<10?"0":"")+h+":"+(m<10?"0":"")+m;}
+  function ddate(ts){var d=new Date(ts);return d.getDate()+" "+["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"][d.getMonth()]+", "+["вс","пн","вт","ср","чт","пт","сб"][d.getDay()];}
+  function isToday(ts){var d=new Date(ts),n=new Date();return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate();}
+  function atTomorrow(hour,min){var d=new Date();d.setDate(d.getDate()+1);d.setHours(hour,min,0,0);return d.getTime();}
+  function atEvening(){var d=new Date();d.setHours(20,0,0,0);return d.getTime()<now()?atTomorrow(20,0):d.getTime();}
+  var toastUndo=null;
+  function showToast(m,undo){
+    var t=$("toast");
+    t.textContent=m;
+    if(undo){toastUndo=undo;t.classList.add("undo");}else{toastUndo=null;t.classList.remove("undo");}
+    t.classList.add("on");
+    clearTimeout(showToast.t);
+    showToast.t=setTimeout(function(){t.classList.remove("on");toastUndo=null;},5200);
+  }
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  function minsLeft(ts){return Math.round((ts-now())/60000);}
+
+  function items(){var s=loadState();return (s&&s.items)||[];}
+  function nextId(){return "n"+Date.now().toString(36)+Math.floor(Math.random()*1e4);}
+
+  function computeDue(kind){
+    if(kind==="hour")return now()+3600000;
+    if(kind==="evening")return atEvening();
+    if(kind==="morning")return atTomorrow(9,0);
+    return null;
+  }
+  function updateReady(){
+    var ready=!!$("txt").value.trim()||!!$("dt").value;
+    $("addBtn").classList.toggle("ready",ready);
+  }
+  function accLabel(){
+    var el=$("accStatus");if(!el)return;
+    var s="";
+    if(T.timeSel==="date"){
+      if($("dt").value){
+        var dd=new Date($("dt").value);
+        if(!isNaN(dd))s="Дата: "+dd.getDate()+" "+["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"][dd.getMonth()]+(dd.getHours()||dd.getMinutes()?", "+dstr(dd.getTime()):"");
+        else s="Дата не распознана";
+      } else s="Дата не выбрана";
+    }
+    else if(T.timeSel==="hour")s="Через час";
+    else if(T.timeSel==="evening")s="Сегодня в 20:00";
+    else if(T.timeSel==="morning")s="Завтра в 9:00";
+    else s="Без времени";
+    if(T.repSel)s+=" · повтор";
+    el.textContent=s;
+  }
+  function setAcc(open){
+    $("accBody").classList.toggle("on",open);
+    $("accBtn").classList.toggle("on",open);
+    $("accBtn").setAttribute("aria-expanded",open?"true":"false");
+  }
+  function openDatePick(){
+    T.timeSel="date";
+    accLabel();
+    document.querySelectorAll("#times .chip").forEach(function(x){x.classList.toggle("sel",x.getAttribute("data-time")==="date");});
+    $("dtwrap").classList.add("on");
+    setAcc(true);
+    var el=$("dt");el.focus({preventScroll:true});
+  }
+
+  function addItem(txt,kind,rep,tag,quiet){
+    txt=(txt||"").replace(/\s+/g," ").trim();
+    if(!txt){showToast("Напишите, что напомнить — хотя бы пару слов");return;}
+    if(!tag&&/^Спросить врача:/i.test(txt))tag="doctor";
+    var due;
+    if(kind==="date"){
+      var v=$("dt").value;
+      if(!v){openDatePick();showToast("Выберите дату — или запишите без времени");return;}
+      due=new Date(v).getTime();
+      if(isNaN(due)){openDatePick();showToast("Дата не распознана — попробуйте ещё раз");return;}
+    } else due=computeDue(kind);
+    var st=loadState()||{items:[]};
+    var repAt=null;
+    if(rep&&due){var rd=new Date(due);repAt={h:rd.getHours(),m:rd.getMinutes()};}
+    st.items.push({id:nextId(),txt:txt,tag:tag||null,due:due,rep:rep?1:0,repAt:repAt,done:false,ts:now()});
+    saveState(st);
+    render();
+    if(quiet)return st.items[st.items.length-1];
+    if(kind==="evening")showToast("Записала — напомню сегодня в "+dstr(due));
+    else if(kind==="hour")showToast("Записала — напомню через час");
+    else if(kind==="morning")showToast("Записала — напомню завтра в 9:00");
+    else showToast("Записала. Голова свободна");
+    return st.items[st.items.length-1];
+  }
+
+  function doneItem(id){
+    var st=loadState();if(!st||!Array.isArray(st.items))return;var it=st.items.find(function(x){return x.id===id;});
+    if(!it)return;
+    if(it.tag==="doctor"&&!it.done){
+      it.done=true;
+      saveState(st);render();
+      showToast("Спросила — осталось в истории приёма");
+      return;
+    }
+    if(it.rep){
+      var ra=it.repAt||{h:9,m:0};
+      it.due=atTomorrow(ra.h,ra.m);
+      showToast("Готово — вернётся завтра в "+(ra.h<10?"0":"")+ra.h+":"+(ra.m<10?"0":"")+ra.m+" (увидите во вкладке «Даты»)");
+    } else {
+      st.items=st.items.filter(function(x){return x.id!==id;});
+      showToast("Готово. Минус одно дело из головы");
+    }
+    saveState(st);render();
+  }
+  function moveTomorrow(id){
+    var st=loadState();if(!st||!Array.isArray(st.items))return;var it=st.items.find(function(x){return x.id===id;});
+    if(!it)return;
+    it.due=it.due?it.due+86400000:atTomorrow(9,0);
+    delete T.notified[id];
+    saveState(st);render();
+    showToast("Перенесла на завтра — спокойно");
+  }
+  function purgeItem(id){
+    var st=loadState();if(!st||!Array.isArray(st.items))return;
+    st.items=st.items.filter(function(x){return x.id!==id;});
+    saveState(st);render();
+    showToast("Убрала из истории");
+  }
+  function dropItem(id){
+    var st=loadState();if(!st||!Array.isArray(st.items))return;st.items=st.items.filter(function(x){return x.id!==id;});
+    saveState(st);render();
+    showToast("Убрала. Не получилось — не вина");
+  }
+  function editTime(id){
+    T.prevTimeSel=T.timeSel!=="date"?T.timeSel:T.prevTimeSel;
+    T.editing=id;
+    openDatePick();
+    var it=items().find(function(x){return x.id===id;});
+    $("txt").placeholder="Новое время — для: "+(it?it.txt:"");
+    $("editBarTxt").textContent="Меняем время для: "+(it?it.txt:"");
+    $("editBar").classList.add("on");
+    updateReady();
+    showToast("Выберите дату и время — и нажмите «Записать»");
+  }
+  function cancelEditing(){
+    T.editing=null;
+    $("editBar").classList.remove("on");
+    $("txt").placeholder=DEFAULT_PH;
+    if(T.prevTimeSel){
+      T.timeSel=T.prevTimeSel;
+      document.querySelectorAll("#times .chip").forEach(function(x){x.classList.toggle("sel",x.getAttribute("data-time")===T.timeSel);});
+      $("dtwrap").classList.toggle("on",T.timeSel==="date");
+    }
+    updateReady();accLabel();
+    showToast("Отменила — ничего не поменяла");
+  }
+  function resetForm(){
+    $("txt").value="";
+    $("txt").placeholder=DEFAULT_PH;
+    document.querySelectorAll("#presets .chip").forEach(function(x){x.classList.remove("sel");});
+    T.timeSel="none";
+    document.querySelectorAll("#times .chip").forEach(function(x){x.classList.toggle("sel",x.getAttribute("data-time")==="none");});
+    $("dtwrap").classList.remove("on");
+    $("dt").value="";
+    $("repChip").classList.remove("sel");
+    T.repSel=false;T.editing=null;T.prevTimeSel=null;
+    updateReady();accLabel();
+    setAcc(false);
+  }
+
+  function itemHtml(it,opt){
+    var overdue=it.due&&!it.done&&it.due<now();
+    var h='<div class="item'+(overdue?" old":"")+(it.done?" doneit":"")+'" data-id="'+it.id+'">';
+    h+='<div class="itop"><div class="itxt">'+esc(it.txt);
+    if(it.rep)h+='<div class="rep">⟳ повторяется каждый день</div>';
+    h+='</div><div class="itime'+(opt&&opt.soon?" soon":"")+'">';
+    if(it.due)h+=(isToday(it.due)?dstr(it.due):ddate(it.due)+" · "+dstr(it.due));
+    if(overdue)h+='<span style="color:#8b95ad"> · время прошло</span>';
+    h+='</div></div><div class="ibtns">';
+    if(it.done){
+      h+='<button type="button" class="mini soft" data-act="purge" aria-label="Убрать из истории">✕ Убрать из истории</button>';
+      h+='</div></div>';
+      return h;
+    }
+    h+='<button type="button" class="mini primary" data-act="done" aria-label="Готово">'+(it.tag==="doctor"?"✓ Спросила":"✓ Готово")+'</button>';
+    if(it.due)h+='<button type="button" class="mini" data-act="tomorrow" aria-label="Перенести на завтра">↻ Завтра</button>';
+    if(it.due)h+='<button type="button" class="mini" data-act="edit" aria-label="Изменить время">⏰ Время</button>';
+    else h+='<button type="button" class="mini" data-act="edit" aria-label="Поставить напоминание">⏰ Напомнить</button>';
+    h+='</div><div class="ibtns soft">';
+    if(it.due)h+='<button type="button" class="mini soft" data-act="ics" aria-label="Добавить в системный календарь">📅 В календарь</button>';
+    h+='<button type="button" class="mini soft" data-act="drop" aria-label="Убрать как неактуальное">✕ Неактуально</button>';
+    h+='</div></div>';
+    return h;
+  }
+
+  function icsFor(it){
+    if(!it||!it.due)return;
+    function ei(s){return String(s).replace(/\\/g,"\\\\").replace(/[\r\n]+/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;")}
+    var end=new Date(it.due+1800000).getTime();
+    function f(t){return new Date(t).toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z");}
+    var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//zasypai//pamyat//RU","BEGIN:VEVENT",
+      "UID:"+it.id+"@zasypai.ru",
+      "DTSTAMP:"+f(now()),
+      "DTSTART:"+f(it.due),
+      "DTEND:"+f(end),
+      "SUMMARY:"+ei(it.txt),
+      "DESCRIPTION:"+ei("Zasypai — Голова свободна: "+it.txt+(!it.rep?"\nНапоминание разовое — для повторяющихся дел создайте событие заново или пользуйтесь кнопкой «В календарь» после каждого раза.":"")),
+      "BEGIN:VALARM","TRIGGER:-PT60M","ACTION:DISPLAY","DESCRIPTION:"+ei(it.txt),"END:VALARM",
+      "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    var b=new Blob([ics],{type:"text/calendar;charset=utf-8"});
+    var u=URL.createObjectURL(b);
+    var a=document.createElement("a");a.href=u;a.download="napominanie.ics";
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(u);},4000);
+    showToast("Файл для календаря скачан — откройте его, напоминание зазвонит");
+  }
+
+  function copyDoctorList(){
+    var its=items().filter(function(x){return x.tag==="doctor"&&!x.done;});
+    if(!its.length){showToast("Список к врачу пуст — всё уже спросила");return;}
+    var txt="К врачу: "+its.map(function(x){return "• "+x.txt.replace(/^Спросить врача:\s*/,"");}).join("\n");
+    var done=function(){showToast("Список скопирован — покажите врачу на приёме");};
+    function fb(){
+      var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done();}catch(e){showToast("Скопируйте вручную из поля ниже");ta.style.opacity="";ta.style.position="static";ta.style.width="100%";}
+      if(ta.parentNode)document.body.removeChild(ta);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();
+  }
+  function shareDoctorList(){
+    var its=items().filter(function(x){return x.tag==="doctor"&&!x.done;});
+    var txt="К врачу: "+its.map(function(x){return "• "+x.txt.replace(/^Спросить врача:\s*/,"");}).join("\n");
+    if(navigator.share){
+      navigator.share({title:"К врачу:",text:txt}).catch(function(){});
+    } else {
+      var done=function(){showToast("Список скопирован — отправьте врачу или в заметки");};
+      var fb=function(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){showToast("Поделиться не получилось — скопируйте кнопкой выше");}if(ta.parentNode)document.body.removeChild(ta);};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();
+    }
+  }
+
+  function render(){
+    var its=items();
+    var list=$("list"), html="";
+    var today=its.filter(function(x){return !x.done&&x.due&&isToday(x.due);});
+    today.sort(function(a,b){return a.due-b.due;});
+    var upcoming=today.filter(function(x){return x.due>=now();});
+    var overdue=today.filter(function(x){return x.due<now();});
+    var doctor=its.filter(function(x){return !x.done&&x.tag==="doctor";});
+    var docNoDue=doctor.filter(function(x){return !x.due;});
+    var docDue=doctor.filter(function(x){return x.due;});
+    var docHist=its.filter(function(x){return x.done&&x.tag==="doctor";});
+    var loose=its.filter(function(x){return !x.done&&!x.due&&x.tag!=="doctor";});
+    var cal=its.filter(function(x){return !x.done&&x.due&&!isToday(x.due);});
+    cal.sort(function(a,b){return a.due-b.due;});
+
+    document.querySelectorAll("#tabs .tab").forEach(function(t){
+      var tb=t.getAttribute("data-tab");
+      var n=tb==="today"?today.length:(tb==="loose"?loose.length+docNoDue.length:cal.length+docDue.length);
+      t.textContent=t.getAttribute("data-base")+(n?" · "+n:"");
+    });
+
+    if(T.tab==="today"){
+      var soon=upcoming.find(function(x){return x.due-now()<3600000;});
+      var sb=$("soonbar");
+      if(soon){
+        var m=minsLeft(soon.due);
+        sb.textContent="⏳ Совсем скоро — в "+dstr(soon.due)+(m>=50?" (через час)":" (через "+Math.max(1,m)+" мин)")+": "+soon.txt;
+        sb.classList.add("on");
+      } else sb.classList.remove("on");
+      if(!today.length)html+='<div class="empty">На сегодня записей нет. Совсем свободный день — тоже отличный план.</div>';
+      if(upcoming.length){html+='<div class="sect">Ближайшие</div>';upcoming.forEach(function(x){html+=itemHtml(x,{soon:x.due-now()<3600000});});}
+      if(overdue.length){html+='<div class="sect">Время прошло — можно спокойно перенести</div>';overdue.forEach(function(x){html+=itemHtml(x,{});});}
+    } else if(T.tab==="loose"){
+      if(docNoDue.length){
+        html+='<div class="sect">❓ К следующему визиту к врачу</div>';
+        docNoDue.forEach(function(x){html+=itemHtml(x,{});});
+        html+='<div class="ibtns" style="margin:2px 0 6px"><button type="button" class="mini" id="copyDocBtn">📋 Скопировать список для врача</button><button type="button" class="mini" id="shareDocBtn">📤 Поделиться</button></div>';
+      }
+      if(docHist.length){
+        html+='<div class="sect" style="display:flex;align-items:center">Спрошено на приёме <button type="button" class="linkbtn" id="purgeHistBtn" aria-label="Очистить всю историю вопросов" style="margin-left:auto">Очистить историю</button></div>';
+        docHist.forEach(function(x){html+=itemHtml(x,{});});
+      }
+      if(!loose.length&&!docNoDue.length)html+='<div class="empty">Пока чисто. Всё, что всплывёт — «спросить врача», «найти комбез» — запишите сюда одной строкой.</div>';
+      else loose.forEach(function(x){html+=itemHtml(x,{});});
+      if(!loose.length&&docNoDue.length)html+='<div class="empty">Пока всё. Записывайте сюда мысли одной строкой — они не потеряются.</div>';
+    } else {
+      if(docDue.length){html+='<div class="sect">Приёмы и визиты</div>';docDue.forEach(function(x){html+=itemHtml(x,{});});}
+      if(!cal.length&&!docDue.length)html+='<div class="empty">Дальше ничего не запланировано.<br><button type="button" class="btn" id="calAddDoc" style="margin-top:12px">Добавить приём ко врачу</button><div style="color:#8b95ad;font-size:12.5px;margin-top:8px">Прививки и взвешивания — тоже здесь.</div></div>';
+      if(cal.length){html+='<div class="sect">Даты</div>';cal.forEach(function(x){html+=itemHtml(x,{});});}
+    }
+    list.innerHTML=html;
+    list.querySelectorAll(".mini").forEach(function(b){
+      b.addEventListener("click",function(){
+        var el=b.closest(".item");
+        if(!el)return; /* служебные кнопки вне карточек (копирование списка) */
+        var id=el.getAttribute("data-id");
+        var act=b.getAttribute("data-act");
+        if(act==="done")doneItem(id);
+        else if(act==="tomorrow")moveTomorrow(id);
+        else if(act==="drop")dropItem(id);
+        else if(act==="purge")purgeItem(id);
+        else if(act==="edit")editTime(id);
+        else if(act==="ics")icsFor(items().find(function(x){return x.id===id;}));
+      });
+    });
+    var cp=$("copyDocBtn");
+    if(cp)cp.addEventListener("click",copyDoctorList);
+    var sh=$("shareDocBtn");
+    if(sh)sh.addEventListener("click",shareDoctorList);
+    var ph=$("purgeHistBtn");
+    if(ph)ph.addEventListener("click",function(){
+      var st=loadState();if(!st||!Array.isArray(st.items))return;
+      var n=st.items.filter(function(x){return x.done&&x.tag==="doctor";}).length;
+      if(!n)return;
+      st.items=st.items.filter(function(x){return !(x.done&&x.tag==="doctor");});
+      saveState(st);render();
+      showToast("История очищена — убрала записей: "+n);
+    });
+    var cd=$("calAddDoc");
+    if(cd)cd.addEventListener("click",function(){
+      $("txt").value="Приём у педиатра";
+      openDatePick();
+      updateReady();
+      showToast("Выберите дату приёма — и нажмите «Записать»");
+    });
+  }
+
+  function bind(){
+    document.querySelectorAll("#presets .chip, #presets2 .chip").forEach(function(c){
+      c.addEventListener("click",function(){
+        document.querySelectorAll("#presets .chip, #presets2 .chip").forEach(function(x){x.classList.remove("sel");});
+        c.classList.add("sel");
+        var p=c.getAttribute("data-p");
+        if(p==="vitamin"){
+          var saved=addItem("Витамин D","evening",true,null,true);
+          resetForm();
+          if(saved)showToast("Записала — напомню сегодня в 20:00. Случайно? Нажмите «Отменить»",function(){
+            var s2=loadState();if(s2&&s2.items){s2.items=s2.items.filter(function(x){return x.id!==saved.id;});saveState(s2);render();updateReady();showToast("Отменено — ничего не записала");}
+          });
+        } else if(p==="doctor"){
+          $("txt").value="Спросить врача: ";
+          $("txt").focus({preventScroll:true});
+          updateReady();
+          T.timeSel="none";
+          document.querySelectorAll("#times .chip").forEach(function(x){x.classList.toggle("sel",x.getAttribute("data-time")==="none");});
+          $("dtwrap").classList.remove("on");
+          showToast("Допишите вопрос — и «Записать». Соберу их в список ко визиту");
+        } else if(p==="docdate"){
+          $("txt").value="Приём у педиатра";
+          openDatePick();
+          updateReady();
+          showToast("Выберите дату приёма — и нажмите «Записать»");
+        }
+      });
+    });
+    $("accBtn").addEventListener("click",function(){ setAcc(!$("accBody").classList.contains("on")); });
+    $("toast").addEventListener("click",function(){
+      if(toastUndo){var f=toastUndo;toastUndo=null;$("toast").classList.remove("on");f();}
+    });
+    $("editCancel").addEventListener("click",cancelEditing);
+    $("repChip").addEventListener("click",function(){
+      T.repSel=!T.repSel;
+      $("repChip").classList.toggle("sel",T.repSel);
+      showToast(T.repSel?"Повтор: после «Готово» вернётся завтра в 9:00":"Повтор выключен");
+    });
+    if(window.Notification&&Notification.permission!=="granted"&&Notification.permission!=="denied"){
+      $("notifBtn").style.display="";
+      $("notifBtn").addEventListener("click",function(){
+        Notification.requestPermission().then(function(p){
+          if(p==="granted"){$("notifBtn").style.display="none";showToast("Напоминания включены — сработают, пока вкладка открыта");}
+          else showToast("Напоминания пока не включены — можно позже");
+        }).catch(function(){ showToast("Не получилось включить — можно позже"); });
+      });
+    }
+    document.querySelectorAll("#times .chip").forEach(function(c){
+      c.addEventListener("click",function(){
+        document.querySelectorAll("#times .chip").forEach(function(x){x.classList.remove("sel");});
+        c.classList.add("sel");
+        T.timeSel=c.getAttribute("data-time");
+        $("dtwrap").classList.toggle("on",T.timeSel==="date");
+        if(T.timeSel==="date")$("dt").focus({preventScroll:true});
+        accLabel();
+      });
+    });
+    $("addBtn").addEventListener("click",function(){
+      if(T.editing){
+        var st=loadState();var it=st&&Array.isArray(st.items)?st.items.find(function(x){return x.id===T.editing;}):null;
+        if(it&&$("dt").value){
+          it.due=new Date($("dt").value).getTime();
+          if(isNaN(it.due)){showToast("Дата не распознана — попробуйте ещё раз");return;}
+          it.rep=T.repSel?1:0;
+          if(T.repSel&&!it.repAt&&it.due){var rd=new Date(it.due);it.repAt={h:rd.getHours(),m:rd.getMinutes()};}
+          delete T.notified[it.id];
+          saveState(st);
+          showToast("Время изменено");
+          resetForm();
+          $("editBar").classList.remove("on");
+          render();return;
+        }
+        var cur=$("txt").value.replace(/\s+/g," ").trim();
+        T.editing=null;
+        $("editBar").classList.remove("on");
+        if(T.prevTimeSel){
+          T.timeSel=T.prevTimeSel;
+          document.querySelectorAll("#times .chip").forEach(function(x){x.classList.toggle("sel",x.getAttribute("data-time")===T.timeSel);});
+          $("dtwrap").classList.toggle("on",T.timeSel==="date");
+        }
+        $("txt").placeholder=DEFAULT_PH;
+        if(!cur||(it&&cur===it.txt)){
+          $("txt").value="";
+          showToast("Напоминание не поставлено — время не выбрано");
+          return;
+        }
+        /* в поле новый текст — это новое дело, добавляем как обычно */
+      }
+      addItem($("txt").value,T.timeSel,T.repSel,null);
+      resetForm();
+    });
+    $("txt").addEventListener("input",updateReady);
+    $("dt").addEventListener("input",updateReady);
+    $("dt").addEventListener("input",accLabel);
+    $("txt").addEventListener("keydown",function(e){if(e.key==="Enter")$("addBtn").click();});
+    document.querySelectorAll("#tabs .tab").forEach(function(t){
+      t.addEventListener("click",function(){
+        document.querySelectorAll("#tabs .tab").forEach(function(x){x.classList.remove("on");});
+        t.classList.add("on");T.tab=t.getAttribute("data-tab");render();
+      });
+    });
+    setInterval(function(){
+      if(T.tab!=="today")return;
+      items().forEach(function(x){
+        if(x.due&&x.due<now()&&!T.notified[x.id]&&x.due>now()-86400000){
+          T.notified[x.id]=1;
+          if(window.Notification&&Notification.permission==="granted"){
+            try{new Notification("Голова свободна",{body:x.txt});}catch(e){}
+          }
+          render();
+        }
+      });
+    },30000);
+  }
+
+  function exportState(){
+    var data=items();
+    if(!data.length){showToast("Пока нечего сохранять — запишите хоть что-нибудь");return;}
+    var b=new Blob([JSON.stringify({app:"zasypai-pamyat",version:1,exportedAt:new Date().toISOString(),items:data},null,2)],{type:"application/json"});
+    var u=URL.createObjectURL(b);
+    var a=document.createElement("a");a.href=u;a.download="golova-svobodna-backup.json";
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(u);},4000);
+    showToast("Копия скачана — храните её на телефоне");
+  }
+  function importState(json){
+    if(typeof json!=="string"||json.length>2000000){showToast("Файл слишком большой для блокнота — не похож на копию");return;}
+    var st=null;
+    try{st=JSON.parse(json);}catch(e){}
+    if(!st||!Array.isArray(st.items)){showToast("Файл не похож на копию блокнота");return;}
+    if(st.items.length>1000){showToast("В файле больше 1000 записей — так много блокнот не хранит");return;}
+    st.items=st.items.filter(function(x){return x&&x.id&&typeof x.txt==="string";});
+    saveState({items:st.items});
+    render();
+    showToast("Загрузила записей: "+st.items.length);
+  }
+  bind();render();updateReady();accLabel();setAcc(false);
+  $("expBtn").addEventListener("click",exportState);
+  $("impBtn").addEventListener("click",function(){$("impFile").click();});
+  $("impFile").addEventListener("change",function(e){
+    var f=e.target.files&&e.target.files[0];
+    if(!f)return;
+    if(f.size>2097152){showToast("Файл больше 2 МБ — это не копия блокнота");e.target.value="";return;}
+    var r=new FileReader();
+    r.onload=function(){importState(String(r.result));};
+    r.readAsText(f);
+    e.target.value="";
+  });
+  var fab=$("fabBtn");
+  fab.textContent="↑";
+  fab.setAttribute("aria-label","Наверх");
+  window.addEventListener("scroll",function(){
+    var y=window.scrollY||0;
+    var docH=document.documentElement.scrollHeight||0;
+    var winH=window.innerHeight||0;
+    var nearEnd=docH-y-winH<150;
+    fab.classList.toggle("on",y>250&&!nearEnd);
+  },{passive:true});
+  fab.addEventListener("click",function(){
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+  </script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();
+   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) {return;}}
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(115848993, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115848993" style="position:absolute; left:-9999px;" alt=""/></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</body>
+</html>
